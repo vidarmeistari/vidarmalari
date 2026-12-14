@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .lb{display:var(--lb)}.lw{display:var(--lw)}
 
 /* forsíða með blævængnum */
-.stage{min-height:calc(100svh - 34px);display:flex;flex-direction:column;padding:14px max(5vw,16px) 0;overflow:hidden}
+.stage{display:flex;flex-direction:column;padding:14px max(5vw,16px) 0;overflow:hidden}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;width:100%;margin:0 auto}
 .top img{height:52px;width:auto}
 .tel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--blk);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .intro h1{font-size:clamp(28px,4.2vw,50px);max-width:18em}
 .hint{color:var(--soft);font-size:15px;margin:12px 0 0}
 
-.fan{--h:max(260px,min(calc(100svh - 340px),46vw,560px));--w:clamp(96px,11vw,150px);--px:50%;position:relative;flex:1;min-height:calc(var(--h) + 50px)}
+.fan{--h:max(260px,min(calc(100svh - 340px),46vw,560px));--w:clamp(96px,11vw,150px);--px:50%;position:relative;flex:none;height:calc(var(--h) + 40px);margin-top:clamp(8px,2vh,24px)}
 .card{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:var(--px);bottom:28px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);
  transform-origin:50% calc(100% - 22px);transform:rotate(0deg);transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 30ms);
  border-radius:10px;background:var(--c);color:var(--t);overflow:hidden;z-index:var(--z);
@@ -147,7 +147,6 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
   <div class="intro">
     <p class="who">Viðar Kristinsson</p>
     <h1>Málarameistari á Selfossi</h1>
-    <p class="hint">Veldu spjald í litakortinu, eða skrunaðu niður.</p>
   </div>
   <nav class="fan" id="fan" aria-label="Litakort, efni síðunnar">
     <a class="card" href="#thjonusta" style="--c:#121214;--t:#f4f2f3;--a:-56deg;--m:18deg;--i:0;--z:1"><span class="lab">Þjónusta</span><span class="nr">VM 0012</span></a>
