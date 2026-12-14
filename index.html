@@ -85,6 +85,9 @@ html{scroll-behavior:smooth}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--c);border-bottom:1px solid color-mix(in srgb,var(--t) 18%,transparent)}
 .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:2px solid currentColor;font-weight:600;text-decoration:none}
 .back svg{width:26px;height:22px}
+.bar>*{transition:opacity .2s}
+.attop .bar>*{opacity:0;visibility:hidden}
+.attop .bar{border-bottom-color:transparent}
 .chip{margin-left:auto;font-size:14px;opacity:.8}
 .bar .tel{background:var(--t);color:var(--c)}
 @media(max-width:600px){.chip{display:none}.bar .tel{margin-left:auto;padding:0 14px}}
@@ -292,6 +295,8 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const io=new IntersectionObserver(([e])=>{if(!fan.classList.contains('pick'))fan.classList.toggle('open',e.intersectionRatio>.4)},{threshold:[0,.4,1]});
 io.observe(stage);
+const top=()=>document.body.classList.toggle('attop',scrollY<40);
+addEventListener('scroll',top,{passive:true});top();
 document.getElementById('cover').onclick=()=>fan.classList.toggle('open');
 fan.querySelectorAll('a.card').forEach(c=>c.addEventListener('click',async e=>{
   if(rm)return;
