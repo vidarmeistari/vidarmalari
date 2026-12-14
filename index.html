@@ -65,7 +65,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .pin{position:absolute;left:var(--px);bottom:41px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:40;background:radial-gradient(circle at 35% 30%,#fafafa,#9a9aa0 60%,#5c5c62);box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .fan.open .card{transform:rotate(var(--m))}
 .fan.open .card:hover,.fan.open .card:focus-visible{transform:rotate(var(--m)) translateY(-16px)}
-.fan.open .cover{z-index:0}
+.fan.open .cover{z-index:20}
 .fan.pick .card,.fan.pick .card:hover{transform:rotate(0deg);transition-delay:0s}
 .fan:not(.open) .cover{z-index:20}
 .card.lift{z-index:30}
@@ -158,9 +158,9 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
     <h1>Málarameistari á Selfossi</h1>
   </div>
   <nav class="fan" id="fan" aria-label="Litakort, efni síðunnar">
-    <a class="card" href="#thjonusta" style="--c:#121214;--t:#f4f2f3;--a:-56deg;--m:18deg;--i:0;--z:1"><span class="lab">Þjónusta</span><span class="nr">VM 0012</span></a>
-    <a class="card" href="#verk" style="--c:#2f5d7c;--t:#fff;--a:-28deg;--m:36deg;--i:1;--z:2"><span class="lab">Verkin</span><span class="nr">VM 4021</span></a>
-    <a class="card" href="#um" style="--c:#e3d6c4;--t:#1a1715;--a:28deg;--m:54deg;--i:3;--z:4"><span class="lab">Um mig</span><span class="nr">VM 1105</span></a>
+    <a class="card" href="#thjonusta" style="--c:#121214;--t:#f4f2f3;--a:-56deg;--m:27deg;--i:0;--z:1"><span class="lab">Þjónusta</span><span class="nr">VM 0012</span></a>
+    <a class="card" href="#verk" style="--c:#2f5d7c;--t:#fff;--a:-28deg;--m:42deg;--i:1;--z:2"><span class="lab">Verkin</span><span class="nr">VM 4021</span></a>
+    <a class="card" href="#um" style="--c:#e3d6c4;--t:#1a1715;--a:28deg;--m:57deg;--i:3;--z:4"><span class="lab">Um mig</span><span class="nr">VM 1105</span></a>
     <a class="card" href="#samband" style="--c:#ef7bac;--t:#0a0a0c;--a:56deg;--m:72deg;--i:4;--z:5"><span class="lab">Upplýsingar</span><span class="nr">VM 3015</span></a>
     <button class="card cover" id="cover" type="button" aria-label="Opna eða loka litakortinu" style="--c:#fff;--t:#0a0a0c;--a:0deg;--m:0deg;--i:2;--z:3"><img src="img/logo-svart.png" alt=""><span class="lab">Litakort</span><span class="nr">Viðar málari</span></button>
     <span class="pin" aria-hidden="true"></span>
