@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .intro h1{font-size:clamp(28px,4.2vw,50px);max-width:18em}
 .hint{color:var(--soft);font-size:15px;margin:12px 0 0}
 
-.fan{--h:max(260px,min(calc(100svh - 340px),46vw,560px));--w:clamp(96px,11vw,150px);--px:50%;position:relative;flex:none;height:calc(var(--h) + 40px);margin-top:clamp(8px,2vh,24px)}
+.fan{--h:max(260px,min(calc(100svh - 340px),46vw,560px));--w:clamp(96px,10vw,140px);--px:calc(var(--w) / 2 + 4px);position:relative;flex:none;height:calc(var(--h) + 40px);margin-top:clamp(8px,2vh,24px)}
 .card{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:var(--px);bottom:28px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);
  transform-origin:50% calc(100% - 22px);transform:rotate(0deg);transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 30ms);
  border-radius:10px;background:var(--c);color:var(--t);overflow:hidden;z-index:var(--z);
@@ -63,15 +63,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .cover .nr{display:none}
 .cover img{position:absolute;top:18px;left:50%;width:62%;transform:translateX(-50%)}
 .pin{position:absolute;left:var(--px);bottom:41px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:40;background:radial-gradient(circle at 35% 30%,#fafafa,#9a9aa0 60%,#5c5c62);box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.fan.open .card{transform:rotate(var(--a))}
-.fan.open .card:hover,.fan.open .card:focus-visible{transform:rotate(var(--a)) translateY(-16px)}
+.fan.open .card{transform:rotate(var(--m))}
+.fan.open .card:hover,.fan.open .card:focus-visible{transform:rotate(var(--m)) translateY(-16px)}
+.fan.open .cover{z-index:0}
 .fan.pick .card,.fan.pick .card:hover{transform:rotate(0deg);transition-delay:0s}
 .fan:not(.open) .cover{z-index:20}
 .card.lift{z-index:30}
+@media(min-width:901px){
+ .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;column-gap:4vw;max-width:calc(1240px + 10vw);margin:0 auto}
+ .top{grid-column:1/-1}
+ .intro{align-self:center;margin:0 0 10vh}
+ .intro h1{font-size:clamp(40px,4.6vw,64px)}
+ .fan{--h:max(300px,min(calc(100svh - 170px),40vw,600px));align-self:end;margin-top:12px}
+}
 @media(max-width:600px){
  .fan{--h:max(220px,min(80vw,calc(100svh - 330px)));--w:78px;--px:58px}
- .fan.open .card{transform:rotate(var(--m))}
- .fan.open .cover{z-index:0}
  .fan.open .card:hover{transform:rotate(var(--m))}
  .lab{font-size:22px}
 }
@@ -249,7 +255,7 @@ const proj=[
   ['spartl-2','Spartl','Spartlaðir gifsveggir með hurðaropi'],
   ['sprautun','Heilspörtlun','Heilspörtlun með sprautuvél í nýbyggingu'],
   ['sprautun-2','Heilspörtlun','Sprautuvél og stigi í rými sem verið er að heilspartla'],
-  ['innveggir','Tilbúið','Nýmálaðir innveggir']]},
+  ['innveggir','Í vinnslu','Innveggir í vinnslu']]},
  {t:'Dælustöð',d:'Rýmið málað og gólfið lakkað.',i:[
   ['taekni-1','Málað rými','Málað rými í dælustöð með rauðum lögnum'],
   ['taekni-2','Lakkað gólf','Lakkað gólf undir stálpalli í dælustöð'],
