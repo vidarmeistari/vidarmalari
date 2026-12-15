@@ -42,20 +42,6 @@ verkefni:
       - mynd: /img/eldra-6-heil.jpg
         texti: Málað
         alt: Herbergi málað, gluggi plastaður
-  - birta: false
-    heiti: Dælustöð
-    lysing: Rýmið málað og gólfið lakkað.
-    numera: false
-    myndir:
-      - mynd: /img/taekni-1.jpg
-        texti: Málað rými
-        alt: Málað rými í dælustöð með rauðum lögnum
-      - mynd: /img/taekni-2.jpg
-        texti: Lakkað gólf
-        alt: Lakkað gólf undir stálpalli í dælustöð
-      - mynd: /img/taekni-3.jpg
-        texti: Dælustöð
-        alt: Rými í dælustöð með rauðum handriðum
   - birta: true
     heiti: Innanhúss
     lysing: Veggir, loft og tréverk á heimilum.
