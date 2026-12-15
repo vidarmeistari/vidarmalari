@@ -52,8 +52,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 
 .fan{--h:max(260px,min(calc(100svh - 340px),46vw,560px));--w:clamp(96px,10vw,140px);--px:calc(var(--w) / 2 + 4px);position:relative;flex:none;height:calc(var(--h) + 40px);margin-top:clamp(8px,2vh,24px)}
 .card{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:var(--px);bottom:28px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);
- transform-origin:50% calc(100% - 22px);transform:rotate(0deg);transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 30ms);
- border-radius:10px;background:var(--c);color:var(--t);overflow:hidden;z-index:var(--z);
+ transform-origin:50% calc(100% - var(--w) / 2);transform:rotate(0deg);transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 30ms);
+ border-radius:10px 10px calc(var(--w) / 2) calc(var(--w) / 2);background:var(--c);color:var(--t);overflow:hidden;z-index:var(--z);
  box-shadow:0 0 0 1px rgba(128,128,128,.28),0 1px 2px rgba(0,0,0,.25),0 12px 30px rgba(0,0,0,.18)}
 .card::before{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(color-mix(in srgb,var(--c) 60%,#fff) 0 50%,color-mix(in srgb,var(--c) 28%,#fff) 50%)}
 .lab{position:absolute;left:12px;top:16px;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:clamp(21px,2.3vw,30px);line-height:1;white-space:nowrap}
@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 .cover .lab{top:110px}
 .cover .nr{display:none}
 .cover img{position:absolute;top:18px;left:50%;width:62%;transform:translateX(-50%)}
-.pin{position:absolute;left:var(--px);bottom:41px;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:40;background:radial-gradient(circle at 35% 30%,#fafafa,#9a9aa0 60%,#5c5c62);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pin{position:absolute;left:var(--px);bottom:calc(28px + var(--w) / 2 - 10px);width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:40;background:radial-gradient(circle at 35% 30%,#fafafa,#9a9aa0 60%,#5c5c62);box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .fan.open .card{transform:rotate(var(--m))}
 .fan.open .card:hover,.fan.open .card:focus-visible{transform:rotate(var(--m)) translateY(-16px)}
 .fan.open .cover{z-index:20}
