@@ -82,6 +82,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
  .lab{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* 3D */
+.fan{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,24deg)) rotateY(var(--ry,-10deg));transform-origin:var(--px) 85%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card{--d:calc(var(--z) * 7px);transform:translateZ(var(--d)) rotate(0deg);backface-visibility:hidden;
+ box-shadow:0 0 0 1px rgba(128,128,128,.28),0 5px 0 color-mix(in srgb,var(--c) 72%,#000),0 18px 30px rgba(0,0,0,.22)}
+.cover{--d:42px}
+.fan.open .card{transform:translateZ(var(--d)) rotate(var(--m))}
+.fan.open .card:hover,.fan.open .card:focus-visible{transform:translateZ(calc(var(--d) + 36px)) rotate(var(--m))}
+.fan.pick .card,.fan.pick .card:hover{transform:translateZ(var(--d)) rotate(0deg)}
+.fan .card.lift{transform:translateZ(70px) rotate(0deg)}
+.pin{transform:translateZ(46px)}
+.fan::after{content:"";position:absolute;left:0;bottom:6px;width:calc(var(--h) * 1.1);height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);transform:translateZ(-2px)}
+@media(hover:none){.fan.open .card:hover{transform:translateZ(var(--d)) rotate(var(--m))}}
+@media(prefers-reduced-motion:reduce){.fan{transition:none}}
 
 /* spjöldin, opnuð í heila síðu */
 .panel{background:var(--c);color:var(--t)}
@@ -301,6 +314,8 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const io=new IntersectionObserver(([e])=>{if(!fan.classList.contains('pick'))fan.classList.toggle('open',e.intersectionRatio>.4)},{threshold:[0,.4,1]});
 io.observe(stage);
+if(!rm)stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fan.style.setProperty('--rx',(24-y*14)+'deg');fan.style.setProperty('--ry',(-10+x*18)+'deg')});
+if(!rm&&matchMedia('(hover:none)').matches){const sway=()=>{const t=Math.min(scrollY/300,1);fan.style.setProperty('--rx',(24+t*20)+'deg')};addEventListener('scroll',sway,{passive:true})}
 const top=()=>document.body.classList.toggle('attop',scrollY<40);
 addEventListener('scroll',top,{passive:true});top();
 document.getElementById('cover').onclick=()=>fan.classList.toggle('open');
