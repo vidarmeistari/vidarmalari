@@ -133,6 +133,11 @@ html{scroll-padding-top:66px}
 .gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .3s}
 .gal button:hover img{transform:scale(1.04)}
 .gal button.wide{grid-column:1/-1}
+.js .gal .hid,.js .proj>.hid{display:none}
+.morebtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 20px;border-radius:999px;border:2px solid currentColor;font-weight:600}
+.morebtn:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.morebtn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.proj>.morebtn{justify-self:start;margin-top:0;font-size:18px;min-height:52px;padding:0 26px}
 .gal button.wide img{aspect-ratio:auto;max-height:70vh;object-fit:cover}
 .gal button.wide:hover img{transform:scale(1.015)}
 @media(prefers-reduced-motion:reduce){.gal img{transition:none}}
@@ -244,6 +249,16 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 <script>
 {
 const g=document.getElementById('gal');
+// stytta Verkin: fáar myndir í flokki og fáir flokkar, restin bak við hnapp
+const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;b.onclick=()=>{f();b.remove()};return b};
+const projs=[...g.children];
+projs.forEach(p=>{const gl=p.querySelector('.gal');if(!gl)return;const bs=[...gl.children];
+  const cols=getComputedStyle(gl).gridTemplateColumns.split(' ').length;const max=cols>=4?cols:4;
+  let n=0,cut=-1;bs.forEach((b,i)=>{n+=b.classList.contains('wide')?cols:1;if(cut<0&&n>max)cut=i});
+  if(cut<0)return;bs.slice(cut).forEach(b=>b.classList.add('hid'));
+  p.appendChild(mk(`Sjá allar ${bs.length} myndirnar`,()=>bs.forEach(b=>b.classList.remove('hid'))))});
+if(projs.length>3){const rest=projs.slice(3);rest.forEach(p=>p.classList.add('hid'));
+  g.appendChild(mk(`Sjá fleiri verk (${rest.length} í viðbót)`,()=>rest.forEach(p=>p.classList.remove('hid'))))}
 const gal=[...g.querySelectorAll('button[data-src]')].map(b=>[b.dataset.src,b.dataset.cap,b.dataset.alt]);
 const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
 let at=0;
