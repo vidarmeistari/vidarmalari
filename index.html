@@ -137,6 +137,9 @@ html{scroll-padding-top:66px}
 .morebtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 20px;border-radius:999px;border:2px solid currentColor;font-weight:600}
 .morebtn:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
 .morebtn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.fab{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#0a0a0c;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.3);white-space:nowrap}
+.fab[hidden]{display:none}
+.fab:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .proj>.morebtn{justify-self:start;margin-top:0;font-size:18px;min-height:52px;padding:0 26px}
 .gal button.wide img{aspect-ratio:auto;max-height:70vh;object-fit:cover}
 .gal button.wide:hover img{transform:scale(1.015)}
@@ -249,16 +252,24 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 <script>
 {
 const g=document.getElementById('gal');
-// stytta Verkin: fáar myndir í flokki og fáir flokkar, restin bak við hnapp
-const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;b.onclick=()=>{f();b.remove()};return b};
-const projs=[...g.children];
+// stytta Verkin: fáar myndir í flokki og fáir flokkar, restin bak við hnappa sem má fella aftur
+const mk=(t)=>{const b=document.createElement('button');b.type='button';b.className='morebtn';b.textContent=t;return b};
+const into=el=>{const r=el.getBoundingClientRect();if(r.top<70)el.scrollIntoView({block:'start'})};
+const projs=[...g.children];const resets=[];
 projs.forEach(p=>{const gl=p.querySelector('.gal');if(!gl)return;const bs=[...gl.children];
   const cols=getComputedStyle(gl).gridTemplateColumns.split(' ').length;const max=cols>=4?cols:4;
   let n=0,cut=-1;bs.forEach((b,i)=>{n+=b.classList.contains('wide')?cols:1;if(cut<0&&n>max)cut=i});
-  if(cut<0)return;bs.slice(cut).forEach(b=>b.classList.add('hid'));
-  p.appendChild(mk(`Sjá allar ${bs.length} myndirnar`,()=>bs.forEach(b=>b.classList.remove('hid'))))});
-if(projs.length>3){const rest=projs.slice(3);rest.forEach(p=>p.classList.add('hid'));
-  g.appendChild(mk(`Sjá fleiri verk (${rest.length} í viðbót)`,()=>rest.forEach(p=>p.classList.remove('hid'))))}
+  if(cut<0)return;const extra=bs.slice(cut),more=`Sjá allar ${bs.length} myndirnar`,btn=mk(more);let open=false;
+  const set=o=>{open=o;extra.forEach(b=>b.classList.toggle('hid',!o));btn.textContent=o?'Sýna færri myndir':more;btn.setAttribute('aria-expanded',o)};
+  set(false);btn.onclick=()=>{set(!open);if(!open)into(p)};p.appendChild(btn);resets.push(()=>set(false))});
+if(projs.length>3){const rest=projs.slice(3),more=`Sjá fleiri verk (${rest.length} í viðbót)`,btn=mk(more);
+  const fab=document.createElement('button');fab.type='button';fab.className='fab';fab.textContent='Fela verkin aftur';fab.hidden=true;document.body.appendChild(fab);
+  let open=false;const verk=document.getElementById('verk');
+  const vis=()=>{const r=verk.getBoundingClientRect();fab.hidden=!(open&&r.top<innerHeight*.5&&r.bottom>innerHeight*.6)};
+  const set=o=>{open=o;rest.forEach(p=>p.classList.toggle('hid',!o));btn.textContent=o?'Fela verkin aftur':more;btn.setAttribute('aria-expanded',o);vis()};
+  const close=()=>{resets.forEach(f=>f());set(false);verk.scrollIntoView({block:'start'})};
+  btn.onclick=()=>open?close():set(true);fab.onclick=close;
+  set(false);g.appendChild(btn);addEventListener('scroll',vis,{passive:true})}
 const gal=[...g.querySelectorAll('button[data-src]')].map(b=>[b.dataset.src,b.dataset.cap,b.dataset.alt]);
 const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
 let at=0;
