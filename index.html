@@ -107,7 +107,11 @@ html{scroll-behavior:smooth}
 .bar{color:var(--t);position:fixed;top:0;left:0;right:0;z-index:30;transition:background-color .25s,color .25s,opacity .2s;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--c);border-bottom:1px solid color-mix(in srgb,var(--t) 18%,transparent)}
 .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:2px solid currentColor;font-weight:600;text-decoration:none}
 .back svg{width:26px;height:22px}
-html{scroll-padding-top:66px}
+.back{border:0;padding:0 4px;gap:8px}
+.back .bl{height:46px;width:auto}
+.back .wh,.bar.dk .back .bk{display:none}
+.bar.dk .back .wh{display:block}
+html{scroll-padding-top:72px}
 .attop .bar{opacity:0;visibility:hidden}
 .chip{margin-left:auto;font-size:14px;opacity:.8}
 .bar .tel{background:var(--t);color:var(--c)}
@@ -196,7 +200,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
     <span class="pin" aria-hidden="true"></span>
   </nav>
 </main>
-<div class="bar" id="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip" id="chip"></span><a class="tel" href="tel:+3548478568">847 8568</a></div>
+<div class="bar" id="bar"><a class="back" href="#kort" aria-label="Litakort, efst á síðu"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg><img class="bl bk" src="img/logo-svart.png" alt="" width="54" height="46"><img class="bl wh" src="img/logo-hvitt.png" alt="" width="54" height="46"></a><span class="chip" id="chip"></span><a class="tel" href="tel:+3548478568">847 8568</a></div>
 
 <section class="panel" id="thjonusta" style="--c:#121214;--t:#f4f2f3;--nc:#2f5d7c;--nt:#fff">
   <div class="body">
@@ -294,7 +298,7 @@ const bar=document.getElementById('bar'),chip=document.getElementById('chip'),se
 let curSec=null;
 const top=()=>{document.body.classList.toggle('attop',scrollY<40);
   const y=bar.offsetHeight;const sec=secs.find(x=>{const r=x.getBoundingClientRect();return r.top<=y&&r.bottom>y})||secs[0];
-  if(sec!==curSec){curSec=sec;const cs=getComputedStyle(sec);bar.style.setProperty('--c',cs.getPropertyValue('--c'));bar.style.setProperty('--t',cs.getPropertyValue('--t'));chip.textContent=sec.querySelector('h2').textContent}};
+  if(sec!==curSec){curSec=sec;const cs=getComputedStyle(sec);bar.style.setProperty('--c',cs.getPropertyValue('--c'));bar.style.setProperty('--t',cs.getPropertyValue('--t'));bar.classList.toggle('dk',/^#f|^#fff/i.test(cs.getPropertyValue('--t').trim()));chip.textContent=sec.querySelector('h2').textContent}};
 addEventListener('scroll',top,{passive:true});top();
 document.getElementById('cover').onclick=()=>fan.classList.toggle('open');
 fan.querySelectorAll('a.card').forEach(c=>c.addEventListener('click',async e=>{
