@@ -151,11 +151,15 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 .facts dd{margin:0;font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.15}
 .facts dd small{display:block;font-size:15px;font-weight:600;color:#5d5650}
 
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
 .ways a,.ways div{display:block;background:var(--blk);color:#fff;border-radius:14px;padding:24px;text-decoration:none}
 .ways small{display:block;color:#c9c6c8;font-size:14px}
 .ways strong{display:block;font-size:clamp(22px,2.6vw,28px);margin-top:4px;overflow-wrap:anywhere}
 .ways a:hover{background:#26262b}
+.ways .reach{display:grid;gap:18px}
+.ways .reach a,.ways .reach a:hover{background:none;padding:0;border-radius:0}
+.ways .reach a:hover strong{text-decoration:underline}
+.ways .mail{font-size:clamp(18px,2vw,24px);overflow-wrap:normal;white-space:nowrap}
 .foot{display:flex;align-items:center;gap:14px;margin-top:48px;font-size:14px}
 .foot img{height:44px;width:auto}
 .proto{font-size:13px;opacity:.75;margin-top:6px}
@@ -220,8 +224,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
   <div class="body">
     <h2>Upplýsingar</h2>
     <div class="ways">
-      <a href="tel:+3548478568"><small>Sími</small><strong>847 8568</strong></a>
-      <a href="mailto:vidarmeistari@gmail.com"><small>Netfang</small><strong>vidarmeistari@gmail.com</strong></a>
+      <div class="reach"><a href="tel:+3548478568"><small>Sími</small><strong>847 8568</strong></a><a href="mailto:vidarmeistari@gmail.com"><small>Netfang</small><strong class="mail">vidarmeistari@gmail.com</strong></a></div>
       <div><small>Þjónustusvæði</small><strong>{{ site.data.upplysingar.svaedi | escape }}</strong><small>{{ site.data.upplysingar.stadir | escape }}</small></div>
     </div>
     <div class="foot"><img src="img/logo-svart.png" alt="Viðar málari" width="52" height="44"><div>© <span id="yr">2026</span> Viðar Kristinsson málarameistari · vidarmalari.is</div></div>
