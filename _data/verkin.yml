@@ -43,35 +43,6 @@ verkefni:
         texti: Málað
         alt: Herbergi málað, gluggi plastaður
   - birta: true
-    heiti: Innanhúss
-    lysing: Veggir, loft og tréverk á heimilum.
-    numera: false
-    myndir:
-      - mynd: /img/stigi.jpg
-        texti: Stigaveggur
-        alt: Grænn veggur við stiga undir þakglugga
-      - mynd: /img/panell.jpg
-        texti: Panelloft
-        alt: Viðarpanell í lofti og hvítir veggir
-      - mynd: /img/gafl.jpg
-        texti: Gistiskáli tekinn í gegn á Suðurlandi
-        alt: Hátt til lofts í gaflstofu gistiskálans
-      - mynd: /img/gistiskali.jpg
-        texti: Gistiskáli tekinn í gegn á Suðurlandi
-        alt: Svartur gistiskáli í myrkri undir kvöldhimni
-      - mynd: /img/hurd-fyrir.jpg
-        texti: Hurð fyrir
-        alt: Ómáluð hurð og karmur
-      - mynd: /img/hurd-eftir.jpg
-        texti: Hurð eftir
-        alt: Hvít innihurð í karmi
-      - mynd: /img/skrifst-1.jpg
-        texti: Stundum er það svart
-        alt: Skrifstofa með svörtum og ljósum veggjum í vinnslu
-      - mynd: /img/skrifst-2.jpg
-        texti: Viðgerð eftir rakaskemmd
-        alt: Veggur í viðgerð eftir rakaskemmd, slípivél á gólfi
-  - birta: true
     heiti: Utanhúss
     lysing: Timbur, bárujárn og steinn.
     numera: false
