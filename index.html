@@ -104,12 +104,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offse
 #wipe{position:fixed;inset:0;z-index:60;pointer-events:none}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--c);border-bottom:1px solid color-mix(in srgb,var(--t) 18%,transparent)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;transition:background-color .25s,color .25s,opacity .2s;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--c);border-bottom:1px solid color-mix(in srgb,var(--t) 18%,transparent)}
 .back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:2px solid currentColor;font-weight:600;text-decoration:none}
 .back svg{width:26px;height:22px}
-.bar>*{transition:opacity .2s}
-.attop .bar>*{opacity:0;visibility:hidden}
-.attop .bar{border-bottom-color:transparent}
+html{scroll-padding-top:66px}
+.attop .bar{opacity:0;visibility:hidden}
 .chip{margin-left:auto;font-size:14px;opacity:.8}
 .bar .tel{background:var(--t);color:var(--c)}
 @media(max-width:600px){.chip{display:none}.bar .tel{margin-left:auto;padding:0 14px}}
@@ -182,9 +181,9 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
     <span class="pin" aria-hidden="true"></span>
   </nav>
 </main>
+<div class="bar" id="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip" id="chip"></span><a class="tel" href="tel:+3548478568">847 8568</a></div>
 
 <section class="panel" id="thjonusta" style="--c:#121214;--t:#f4f2f3;--nc:#2f5d7c;--nt:#fff">
-  <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Þjónusta · VM 0012</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <h2>Þjónusta</h2>
     <div class="grid" id="svc">{% for s in site.data.thjonusta.thjonusta %}<div><h3>{{ s.heiti | escape }}</h3><p>{{ s.lysing | escape }}</p></div>{% endfor %}</div>
@@ -193,7 +192,6 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 </section>
 
 <section class="panel" id="verk" style="--c:#2f5d7c;--t:#fff;--nc:#e3d6c4;--nt:#1a1715">
-  <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Verkin · VM 4021</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <h2>Verkin</h2>
     <div class="proj" id="gal">{% assign k = 0 %}{% for p in site.data.verkin.verkefni %}
@@ -203,7 +201,6 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 </section>
 
 <section class="panel" id="um" style="--c:#e3d6c4;--t:#1a1715;--nc:#ef7bac;--nt:#0a0a0c">
-  <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Um mig · VM 1105</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <div class="two">
       <div>
@@ -220,7 +217,6 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 </section>
 
 <section class="panel" id="samband" style="--c:#ef7bac;--t:#0a0a0c;--nc:#121214;--nt:#f4f2f3">
-  <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Upplýsingar · VM 3015</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <h2>Upplýsingar</h2>
     <div class="ways">
@@ -262,7 +258,11 @@ const io=new IntersectionObserver(([e])=>{if(!fan.classList.contains('pick'))fan
 io.observe(stage);
 if(!rm)stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fan.style.setProperty('--rx',(24-y*14)+'deg');fan.style.setProperty('--ry',(-10+x*18)+'deg')});
 if(!rm&&matchMedia('(hover:none)').matches){const sway=()=>{const t=Math.min(scrollY/300,1);fan.style.setProperty('--rx',(24+t*20)+'deg')};addEventListener('scroll',sway,{passive:true})}
-const top=()=>document.body.classList.toggle('attop',scrollY<40);
+const bar=document.getElementById('bar'),chip=document.getElementById('chip'),secs=[...document.querySelectorAll('section.panel')];
+let curSec=null;
+const top=()=>{document.body.classList.toggle('attop',scrollY<40);
+  const y=bar.offsetHeight;const sec=secs.find(x=>{const r=x.getBoundingClientRect();return r.top<=y&&r.bottom>y})||secs[0];
+  if(sec!==curSec){curSec=sec;const cs=getComputedStyle(sec);bar.style.setProperty('--c',cs.getPropertyValue('--c'));bar.style.setProperty('--t',cs.getPropertyValue('--t'));chip.textContent=sec.querySelector('h2').textContent}};
 addEventListener('scroll',top,{passive:true});top();
 document.getElementById('cover').onclick=()=>fan.classList.toggle('open');
 fan.querySelectorAll('a.card').forEach(c=>c.addEventListener('click',async e=>{
@@ -279,7 +279,7 @@ fan.querySelectorAll('a.card').forEach(c=>c.addEventListener('click',async e=>{
   fan.classList.remove('pick');c.classList.remove('lift');
   await wipe.animate([{opacity:1},{opacity:0}],{duration:200}).finished;
   wipe.hidden=true;
-  t.querySelector('.back').focus({preventScroll:true});
+  bar.querySelector('.back').focus({preventScroll:true});
 }));
 }
 </script>
