@@ -1,144 +1,144 @@
 verkefni:
-  - heiti: "Nýbygging frá grunni"
-    birta: true
-    lysing: "Frá hráum veggjum á verkstað að fullkláraðri íbúð."
+  - birta: true
+    heiti: Nýbygging frá grunni
+    lysing: Frá hráum veggjum á verkstað að fullkláraðri íbúð.
     numera: true
     myndir:
       - mynd: /img/nyb-hverfi.jpg
-        texti: "Nýtt hverfi"
-        alt: "Nýbyggingar í nýju hverfi"
+        texti: Nýtt hverfi
+        alt: Nýbyggingar í nýju hverfi
       - mynd: /img/nyb-bill.jpg
-        texti: "Á verkstað"
-        alt: "Sendibíll Viðars málara við nýbyggingu"
+        texti: Á verkstað
+        alt: Sendibíll Viðars málara við nýbyggingu
       - mynd: /img/nyb-spartl.jpg
-        texti: "Spartl"
-        alt: "Steyptir veggir spartlaðir"
+        texti: Spartl
+        alt: Steyptir veggir spartlaðir
       - mynd: /img/nyb-heilspartl.jpg
-        texti: "Heilspörtlun"
-        alt: "Sprautuvél við heilspörtlun í opnu rými"
+        texti: Heilspörtlun
+        alt: Sprautuvél við heilspörtlun í opnu rými
       - mynd: /img/nyb-klarad.jpg
-        texti: "Fullklárað"
-        alt: "Fullkláruð íbúð með ljósum veggjum og parketi"
-  - heiti: "Eldra hús tekið í gegn"
-    birta: true
-    lysing: "Unnið í samstarfi við frábæra málara. Hornin í loftinu voru sniðin og sett upp eitt af öðru, nánast listaverk."
+        texti: Fullklárað
+        alt: Fullkláruð íbúð með ljósum veggjum og parketi
+  - birta: true
+    heiti: Eldra hús tekið í gegn
+    lysing: Unnið í samstarfi við frábæra málara. Hornin í loftinu voru sniðin og sett upp eitt af öðru, nánast listaverk.
     numera: true
     myndir:
       - mynd: /img/eldra-1.jpg
-        texti: "Hornalistar"
-        alt: "Hornalistar tilbúnir á vinnuborði"
+        texti: Hornalistar
+        alt: Hornalistar tilbúnir á vinnuborði
       - mynd: /img/eldra-2.jpg
-        texti: "Sniðið til"
-        alt: "Hornalisti mældur og sniðinn á borði"
+        texti: Sniðið til
+        alt: Hornalisti mældur og sniðinn á borði
       - mynd: /img/eldra-3.jpg
-        texti: "Sett upp"
-        alt: "Hornalisti lagður upp að lofti"
+        texti: Sett upp
+        alt: Hornalisti lagður upp að lofti
       - mynd: /img/eldra-4.jpg
-        texti: "Listaverk"
-        alt: "Fullunnið horn við loft þar sem listar mætast"
+        texti: Listaverk
+        alt: Fullunnið horn við loft þar sem listar mætast
       - mynd: /img/eldra-5.jpg
-        texti: "Slípað undir ljósi"
-        alt: "Vinnuljós á þrífæti í rými sem verið er að slípa"
+        texti: Slípað undir ljósi
+        alt: Vinnuljós á þrífæti í rými sem verið er að slípa
       - mynd: /img/eldra-6-heil.jpg
-        texti: "Málað"
-        alt: "Herbergi málað, gluggi plastaður"
-  - heiti: "Spartl og heilspörtlun"
-    birta: true
-    lysing: "Gifsveggir og steypa gerð slétt og tilbúin fyrir málningu."
+        texti: Málað
+        alt: Herbergi málað, gluggi plastaður
+  - birta: true
+    heiti: Spartl og heilspörtlun
+    lysing: Gifsveggir og steypa gerð slétt og tilbúin fyrir málningu.
     numera: false
     myndir:
       - mynd: /img/spartl.jpg
-        texti: "Spartl"
-        alt: "Spartlaðir gifsveggir í nýbyggingu"
+        texti: Spartl
+        alt: Spartlaðir gifsveggir í nýbyggingu
       - mynd: /img/spartl-2.jpg
-        texti: "Spartl"
-        alt: "Spartlaðir gifsveggir með hurðaropi"
+        texti: Spartl
+        alt: Spartlaðir gifsveggir með hurðaropi
       - mynd: /img/sprautun.jpg
-        texti: "Heilspörtlun"
-        alt: "Heilspörtlun með sprautuvél í nýbyggingu"
+        texti: Heilspörtlun
+        alt: Heilspörtlun með sprautuvél í nýbyggingu
       - mynd: /img/sprautun-2.jpg
-        texti: "Heilspörtlun"
-        alt: "Sprautuvél og stigi í rými sem verið er að heilspartla"
+        texti: Heilspörtlun
+        alt: Sprautuvél og stigi í rými sem verið er að heilspartla
       - mynd: /img/innveggir.jpg
-        texti: "Í vinnslu"
-        alt: "Innveggir í vinnslu"
-  - heiti: "Dælustöð"
-    birta: true
-    lysing: "Rýmið málað og gólfið lakkað."
+        texti: Í vinnslu
+        alt: Innveggir í vinnslu
+  - birta: false
+    heiti: Dælustöð
+    lysing: Rýmið málað og gólfið lakkað.
     numera: false
     myndir:
       - mynd: /img/taekni-1.jpg
-        texti: "Málað rými"
-        alt: "Málað rými í dælustöð með rauðum lögnum"
+        texti: Málað rými
+        alt: Málað rými í dælustöð með rauðum lögnum
       - mynd: /img/taekni-2.jpg
-        texti: "Lakkað gólf"
-        alt: "Lakkað gólf undir stálpalli í dælustöð"
+        texti: Lakkað gólf
+        alt: Lakkað gólf undir stálpalli í dælustöð
       - mynd: /img/taekni-3.jpg
-        texti: "Dælustöð"
-        alt: "Rými í dælustöð með rauðum handriðum"
-  - heiti: "Innanhúss"
-    birta: true
-    lysing: "Veggir, loft og tréverk á heimilum."
+        texti: Dælustöð
+        alt: Rými í dælustöð með rauðum handriðum
+  - birta: true
+    heiti: Innanhúss
+    lysing: Veggir, loft og tréverk á heimilum.
     numera: false
     myndir:
       - mynd: /img/stigi.jpg
-        texti: "Stigaveggur"
-        alt: "Grænn veggur við stiga undir þakglugga"
+        texti: Stigaveggur
+        alt: Grænn veggur við stiga undir þakglugga
       - mynd: /img/panell.jpg
-        texti: "Panelloft"
-        alt: "Viðarpanell í lofti og hvítir veggir"
+        texti: Panelloft
+        alt: Viðarpanell í lofti og hvítir veggir
       - mynd: /img/gafl.jpg
-        texti: "Gistiskáli tekinn í gegn á Suðurlandi"
-        alt: "Hátt til lofts í gaflstofu gistiskálans"
+        texti: Gistiskáli tekinn í gegn á Suðurlandi
+        alt: Hátt til lofts í gaflstofu gistiskálans
       - mynd: /img/gistiskali.jpg
-        texti: "Gistiskáli tekinn í gegn á Suðurlandi"
-        alt: "Svartur gistiskáli í myrkri undir kvöldhimni"
+        texti: Gistiskáli tekinn í gegn á Suðurlandi
+        alt: Svartur gistiskáli í myrkri undir kvöldhimni
       - mynd: /img/hurd-fyrir.jpg
-        texti: "Hurð fyrir"
-        alt: "Ómáluð hurð og karmur"
+        texti: Hurð fyrir
+        alt: Ómáluð hurð og karmur
       - mynd: /img/hurd-eftir.jpg
-        texti: "Hurð eftir"
-        alt: "Hvít innihurð í karmi"
+        texti: Hurð eftir
+        alt: Hvít innihurð í karmi
       - mynd: /img/skrifst-1.jpg
-        texti: "Stundum er það svart"
-        alt: "Skrifstofa með svörtum og ljósum veggjum í vinnslu"
+        texti: Stundum er það svart
+        alt: Skrifstofa með svörtum og ljósum veggjum í vinnslu
       - mynd: /img/skrifst-2.jpg
-        texti: "Viðgerð eftir rakaskemmd"
-        alt: "Veggur í viðgerð eftir rakaskemmd, slípivél á gólfi"
-  - heiti: "Utanhúss"
-    birta: true
-    lysing: "Timbur, bárujárn og steinn."
+        texti: Viðgerð eftir rakaskemmd
+        alt: Veggur í viðgerð eftir rakaskemmd, slípivél á gólfi
+  - birta: true
+    heiti: Utanhúss
+    lysing: Timbur, bárujárn og steinn.
     numera: false
     myndir:
       - mynd: /img/blatt-hus.jpg
-        texti: "Skemmtilegur litur"
-        alt: "Blátt timburhús með bárujárnsþaki"
+        texti: Skemmtilegur litur
+        alt: Blátt timburhús með bárujárnsþaki
       - mynd: /img/parhus.jpg
-        texti: "Steinhús"
-        alt: "Hvítt steinhús á tveimur hæðum"
+        texti: Steinhús
+        alt: Hvítt steinhús á tveimur hæðum
       - mynd: /img/parhus-2.jpg
-        texti: "Steinhús"
-        alt: "Hvítt steinhús séð frá götu"
+        texti: Steinhús
+        alt: Hvítt steinhús séð frá götu
       - mynd: /img/utveggur.jpg
-        texti: "Útveggur"
-        alt: "Hvítur útveggur með dökkum sökkli"
+        texti: Útveggur
+        alt: Hvítur útveggur með dökkum sökkli
       - mynd: /img/grindverk.jpg
-        texti: "Steinn og tréverk"
-        alt: "Hvítt einbýlishús og hvítmálað grindverk í garði"
-  - heiti: "Borðstofuborð gert upp"
-    birta: true
-    lysing: "Slitin og rispuð borðplata slípuð niður, borið á og gengið frá."
+        texti: Steinn og tréverk
+        alt: Hvítt einbýlishús og hvítmálað grindverk í garði
+  - birta: true
+    heiti: Borðstofuborð gert upp
+    lysing: Slitin og rispuð borðplata slípuð niður, borið á og gengið frá.
     numera: true
     myndir:
       - mynd: /img/bord-1.jpg
-        texti: "Fyrir"
-        alt: "Slitin og rispuð borðplata fyrir viðgerð"
+        texti: Fyrir
+        alt: Slitin og rispuð borðplata fyrir viðgerð
       - mynd: /img/bord-2.jpg
-        texti: "Slípun"
-        alt: "Borðplatan slípuð með slípivél"
+        texti: Slípun
+        alt: Borðplatan slípuð með slípivél
       - mynd: /img/bord-3.jpg
-        texti: "Borið á"
-        alt: "Slípuð borðplata og dós af Tikkurila-efni"
+        texti: Borið á
+        alt: Slípuð borðplata og dós af Tikkurila-efni
       - mynd: /img/bord-4.jpg
-        texti: "Eftir"
-        alt: "Fullklárað borðstofuborð í stofunni"
+        texti: Eftir
+        alt: Fullklárað borðstofuborð í stofunni
