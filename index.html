@@ -1,3 +1,6 @@
+---
+# Efnið kemur úr _data/ og er breytt á vidarmalari.is/admin
+---
 <!DOCTYPE html>
 <html lang="is">
 <head>
@@ -184,8 +187,8 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
   <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Þjónusta · VM 0012</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <h2>Þjónusta</h2>
-    <div class="grid" id="svc"></div>
-    <p class="for">Ég vinn fyrir <b>fyrirtæki</b>, <b>félög</b> og <b>einstaklinga</b>, jafnt í nýbyggingum sem viðhaldi.</p>
+    <div class="grid" id="svc">{% for s in site.data.thjonusta.thjonusta %}<div><h3>{{ s.heiti | escape }}</h3><p>{{ s.lysing | escape }}</p></div>{% endfor %}</div>
+    {% if site.data.thjonusta.lokaord %}<p class="for">{{ site.data.thjonusta.lokaord | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '<strong>', '<b>' | replace: '</strong>', '</b>' }}</p>{% endif %}
   </div>
 </section>
 
@@ -193,7 +196,9 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
   <div class="bar"><a class="back" href="#kort"><svg viewBox="0 0 26 22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.2"><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#ef7bac" transform="rotate(-38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#2f5d7c" transform="rotate(38 13 18)"/><rect x="10" y="2" width="6" height="18" rx="1.5" fill="#fff"/></g><circle cx="13" cy="18" r="1.6" fill="currentColor"/></svg>Litakort</a><span class="chip">Verkin · VM 4021</span><a class="tel" href="tel:+3548478568">847 8568</a></div>
   <div class="body">
     <h2>Verkin</h2>
-    <div class="proj" id="gal"></div>
+    <div class="proj" id="gal">{% assign k = 0 %}{% for p in site.data.verkin.verkefni %}
+      <div><h3>{{ p.heiti | escape }}</h3>{% if p.lysing %}<p class="soft">{{ p.lysing | escape }}</p>{% endif %}<div class="gal{% if p.numera %} story{% endif %}">{% for m in p.myndir %}{% assign alt = m.alt | default: m.texti | default: p.heiti %}<button data-i="{{ k }}" data-src="{{ m.mynd | escape }}" data-cap="{{ p.heiti | append: ': ' | append: m.texti | escape }}" data-alt="{{ alt | escape }}" aria-label="Opna mynd: {{ alt | escape }}"><img src="{{ m.mynd | escape }}" alt="{{ alt | escape }}" loading="lazy">{% if p.numera %}<b>{{ forloop.index }}</b>{% endif %}{% if m.texti %}<span>{{ m.texti | escape }}</span>{% endif %}</button>{% assign k = k | plus: 1 %}{% endfor %}</div></div>{% endfor %}
+    </div>
   </div>
 </section>
 
@@ -203,13 +208,12 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
     <div class="two">
       <div>
         <h2>Um mig</h2>
-        <p>Ég heiti Viðar Kristinsson og er málarameistari. Ég fékk sveinsbréf í málaraiðn árið 2011 og lauk meistaranámi árið 2021.</p>
-        <p>Ég tek að mér allskyns verkefni, hvort sem um er að ræða nýbyggingar eða viðhald, stór verk eða smá. Ég fer yfir verkið með þér, ráðlegg um efni og liti og skila því snyrtilegu.</p>
+        {{ site.data.um.texti | markdownify }}
       </div>
-      <div><img class="me" src="img/vidar.jpg" alt="Viðar Kristinsson með rykgrímu og heyrnarhlífar" width="787" height="1400" loading="lazy">
+      <div>{% if site.data.um.mynd %}<img class="me" src="{{ site.data.um.mynd | escape }}" alt="{{ site.data.um.mynd_alt | escape }}" loading="lazy">{% endif %}
       <dl class="facts">
-        <div><dt>Sveinsbréf</dt><dd>2011</dd></div>
-        <div><dt>Meistarabréf</dt><dd>2021</dd></div>
+        {% if site.data.um.sveinsbref %}<div><dt>Sveinsbréf</dt><dd>{{ site.data.um.sveinsbref | escape }}</dd></div>{% endif %}
+        {% if site.data.um.meistarabref %}<div><dt>Meistarabréf</dt><dd>{{ site.data.um.meistarabref | escape }}</dd></div>{% endif %}
       </dl></div>
     </div>
   </div>
@@ -222,7 +226,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
     <div class="ways">
       <a href="tel:+3548478568"><small>Sími</small><strong>847 8568</strong></a>
       <a href="mailto:vidarmeistari@gmail.com"><small>Netfang</small><strong>vidarmeistari@gmail.com</strong></a>
-      <div><small>Þjónustusvæði</small><strong>Selfoss og Suðurland</strong><small>Selfoss, Eyrarbakki, Stokkseyri, Hveragerði og Þorlákshöfn</small></div>
+      <div><small>Þjónustusvæði</small><strong>{{ site.data.upplysingar.svaedi | escape }}</strong><small>{{ site.data.upplysingar.stadir | escape }}</small></div>
     </div>
     <div class="foot"><img src="img/logo-svart.png" alt="Viðar málari" width="52" height="44"><div>© <span id="yr">2026</span> Viðar Kristinsson málarameistari · vidarmalari.is</div></div>
   </div>
@@ -237,64 +241,11 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 
 <script>
 {
-const svc=[
- ['Nýbyggingar','Heilspörtlun og málun á nýjum húsum og rýmum.'],
- ['Viðhald','Endurmálun og lagfæringar á eldri húsum, íbúðum og atvinnuhúsnæði.'],
- ['Málun innanhúss','Veggir, loft, hurðir og tréverk.'],
- ['Málun utanhúss','Steypt hús, bárujárn og timbur, með réttum efnum fyrir íslenskt veðurfar.'],
-];
-document.getElementById('svc').innerHTML=svc.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
-const proj=[
- {t:'Nýbygging frá grunni',d:'Frá hráum veggjum á verkstað að fullkláraðri íbúð.',n:1,i:[
-  ['nyb-hverfi','Nýtt hverfi','Nýbyggingar í nýju hverfi'],
-  ['nyb-bill','Á verkstað','Sendibíll Viðars málara við nýbyggingu'],
-  ['nyb-spartl','Spartl','Steyptir veggir spartlaðir'],
-  ['nyb-heilspartl','Heilspörtlun','Sprautuvél við heilspörtlun í opnu rými'],
-  ['nyb-klarad','Fullklárað','Fullkláruð íbúð með ljósum veggjum og parketi']]},
- {t:'Eldra hús tekið í gegn',d:'Unnið í samstarfi við frábæra málara. Hornin í loftinu voru sniðin og sett upp eitt af öðru, nánast listaverk.',n:1,i:[
-  ['eldra-1','Hornalistar','Hornalistar tilbúnir á vinnuborði'],
-  ['eldra-2','Sniðið til','Hornalisti mældur og sniðinn á borði'],
-  ['eldra-3','Sett upp','Hornalisti lagður upp að lofti'],
-  ['eldra-4','Listaverk','Fullunnið horn við loft þar sem listar mætast'],
-  ['eldra-5','Slípað undir ljósi','Vinnuljós á þrífæti í rými sem verið er að slípa'],
-  ['eldra-6-heil','Málað','Herbergi málað, gluggi plastaður']]},
- {t:'Spartl og heilspörtlun',d:'Gifsveggir og steypa gerð slétt og tilbúin fyrir málningu.',i:[
-  ['spartl','Spartl','Spartlaðir gifsveggir í nýbyggingu'],
-  ['spartl-2','Spartl','Spartlaðir gifsveggir með hurðaropi'],
-  ['sprautun','Heilspörtlun','Heilspörtlun með sprautuvél í nýbyggingu'],
-  ['sprautun-2','Heilspörtlun','Sprautuvél og stigi í rými sem verið er að heilspartla'],
-  ['innveggir','Í vinnslu','Innveggir í vinnslu']]},
- {t:'Dælustöð',d:'Rýmið málað og gólfið lakkað.',i:[
-  ['taekni-1','Málað rými','Málað rými í dælustöð með rauðum lögnum'],
-  ['taekni-2','Lakkað gólf','Lakkað gólf undir stálpalli í dælustöð'],
-  ['taekni-3','Dælustöð','Rými í dælustöð með rauðum handriðum']]},
- {t:'Innanhúss',d:'Veggir, loft og tréverk á heimilum.',i:[
-  ['stigi','Stigaveggur','Grænn veggur við stiga undir þakglugga'],
-  ['panell','Panelloft','Viðarpanell í lofti og hvítir veggir'],
-  ['gafl','Gistiskáli tekinn í gegn á Suðurlandi','Hátt til lofts í gaflstofu gistiskálans'],
-  ['gistiskali','Gistiskáli tekinn í gegn á Suðurlandi','Svartur gistiskáli í myrkri undir kvöldhimni'],
-  ['hurd-fyrir','Hurð fyrir','Ómáluð hurð og karmur'],
-  ['hurd-eftir','Hurð eftir','Hvít innihurð í karmi'],
-  ['skrifst-1','Stundum er það svart','Skrifstofa með svörtum og ljósum veggjum í vinnslu'],
-  ['skrifst-2','Viðgerð eftir rakaskemmd','Veggur í viðgerð eftir rakaskemmd, slípivél á gólfi']]},
- {t:'Utanhúss',d:'Timbur, bárujárn og steinn.',i:[
-  ['blatt-hus','Skemmtilegur litur','Blátt timburhús með bárujárnsþaki'],
-  ['parhus','Steinhús','Hvítt steinhús á tveimur hæðum'],
-  ['parhus-2','Steinhús','Hvítt steinhús séð frá götu'],
-  ['utveggur','Útveggur','Hvítur útveggur með dökkum sökkli'],
-  ['grindverk','Steinn og tréverk','Hvítt einbýlishús og hvítmálað grindverk í garði']]},
- {t:'Borðstofuborð gert upp',d:'Slitin og rispuð borðplata slípuð niður, borið á og gengið frá.',n:1,i:[
-  ['bord-1','Fyrir','Slitin og rispuð borðplata fyrir viðgerð'],
-  ['bord-2','Slípun','Borðplatan slípuð með slípivél'],
-  ['bord-3','Borið á','Slípuð borðplata og dós af Tikkurila-efni'],
-  ['bord-4','Eftir','Fullklárað borðstofuborð í stofunni']]}
-];
-const gal=[];
 const g=document.getElementById('gal');
-g.innerHTML=proj.map(p=>`<div><h3>${p.t}</h3><p class="soft">${p.d}</p><div class="gal${p.n?' story':''}">${p.i.map(([f,c,a],k)=>{gal.push([f,p.t+': '+c,a]);return `<button data-i="${gal.length-1}" aria-label="Opna mynd: ${a}"><img src="img/${f}.jpg" alt="${a}" loading="lazy">${p.n?`<b>${k+1}</b>`:''}<span>${c}</span></button>`}).join('')}</div></div>`).join('');
+const gal=[...g.querySelectorAll('button[data-src]')].map(b=>[b.dataset.src,b.dataset.cap,b.dataset.alt]);
 const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
 let at=0;
-const show=i=>{at=(i+gal.length)%gal.length;const [f,c,a]=gal[at];dimg.src=`img/${f}.jpg`;dimg.alt=a;dcap.textContent=c};
+const show=i=>{at=(i+gal.length)%gal.length;const [f,c,a]=gal[at];dimg.src=f;dimg.alt=a;dcap.textContent=c};
 g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);dlg.showModal()});
 document.getElementById('prev').onclick=()=>show(at-1);
 document.getElementById('next').onclick=()=>show(at+1);

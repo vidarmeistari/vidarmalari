@@ -1,0 +1,109 @@
+# Umsjónarkerfi vidarmalari.is (Sveltia CMS)
+# Hver vistun fer beint á vefinn; GitHub Pages uppfærir hann á 1 til 2 mínútum.
+backend:
+  name: github
+  repo: vidarmeistari/vidarmalari
+  branch: main
+  commit_messages:
+    update: "Uppfært í umsjón: {{slug}}"
+    uploadMedia: "Mynd sett inn: {{path}}"
+    deleteMedia: "Mynd eytt: {{path}}"
+
+site_url: https://vidarmalari.is
+display_url: https://vidarmalari.is
+logo_url: /img/logo-svart.png
+
+media_folder: img
+public_folder: /img
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1400
+          height: 1400
+
+collections:
+  - name: efni
+    label: Efni vefsins
+    editor:
+      preview: false
+    files:
+      - name: verkin
+        label: Verkin (myndaflokkar)
+        file: _data/verkin.yml
+        fields:
+          - name: verkefni
+            label: Myndaflokkar
+            label_singular: myndaflokk
+            widget: list
+            summary: "{{fields.heiti}}"
+            add_to_top: true
+            fields:
+              - { name: heiti, label: Heiti flokks, widget: string }
+              - { name: lysing, label: Lýsing, widget: text, required: false }
+              - name: numera
+                label: Númera myndirnar (1, 2, 3...)
+                hint: Hentar þegar myndirnar sýna verk frá upphafi til enda.
+                widget: boolean
+                default: false
+                required: false
+              - name: myndir
+                label: Myndir
+                label_singular: mynd
+                widget: list
+                summary: "{{fields.texti}}"
+                fields:
+                  - { name: mynd, label: Mynd, widget: image }
+                  - { name: texti, label: Myndatexti, widget: string, required: false }
+                  - name: alt
+                    label: Lýsing á myndinni (fyrir leitarvélar og skjálesara)
+                    hint: Valfrjálst. Ef þetta er tómt er myndatextinn notaður.
+                    widget: string
+                    required: false
+
+      - name: thjonusta
+        label: Þjónusta
+        file: _data/thjonusta.yml
+        fields:
+          - name: thjonusta
+            label: Þjónustuliðir
+            label_singular: þjónustulið
+            widget: list
+            summary: "{{fields.heiti}}"
+            fields:
+              - { name: heiti, label: Heiti, widget: string }
+              - { name: lysing, label: Lýsing, widget: text }
+          - name: lokaord
+            label: Texti undir þjónustunni
+            hint: "Orð milli tveggja stjarna verða feitletruð, t.d. **fyrirtæki**."
+            widget: string
+            required: false
+
+      - name: um
+        label: Um mig
+        file: _data/um.yml
+        fields:
+          - name: texti
+            label: Texti
+            hint: Auð lína á milli býr til nýja málsgrein.
+            widget: markdown
+            buttons: [bold, italic]
+            editor_components: []
+            modes: [rich_text]
+          - { name: mynd, label: Mynd af mér, widget: image, required: false }
+          - { name: mynd_alt, label: Lýsing á myndinni, widget: string, required: false }
+          - { name: sveinsbref, label: Sveinsbréf (ár), widget: string, required: false }
+          - { name: meistarabref, label: Meistarabréf (ár), widget: string, required: false }
+
+      - name: upplysingar
+        label: Þjónustusvæði
+        file: _data/upplysingar.yml
+        fields:
+          - { name: svaedi, label: Svæði, widget: string }
+          - { name: stadir, label: Staðir, widget: string, required: false }
