@@ -25,7 +25,7 @@ media_libraries:
         raster_image:
           format: webp
           quality: 82
-          width: 1400
+          width: 2400
           height: 1400
 
 collections:
@@ -67,6 +67,12 @@ collections:
                 fields:
                   - { name: mynd, label: Mynd, widget: image }
                   - { name: texti, label: Myndatexti, widget: string, required: false }
+                  - name: breid
+                    label: Breið mynd
+                    hint: Fyrir panorama- og breiðar myndir. Myndin nær yfir alla breiddina í sinni eigin röð og er ekki skorin.
+                    widget: boolean
+                    default: false
+                    required: false
                   - name: alt
                     label: Lýsing á myndinni (fyrir leitarvélar og skjálesara)
                     hint: Valfrjálst. Ef þetta er tómt er myndatextinn notaður.

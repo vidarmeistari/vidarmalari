@@ -132,6 +132,9 @@ html{scroll-padding-top:66px}
 .gal button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .gal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .3s}
 .gal button:hover img{transform:scale(1.04)}
+.gal button.wide{grid-column:1/-1}
+.gal button.wide img{aspect-ratio:auto;max-height:70vh;object-fit:cover}
+.gal button.wide:hover img{transform:scale(1.015)}
 @media(prefers-reduced-motion:reduce){.gal img{transition:none}}
 .gal b{position:absolute;left:8px;top:8px;background:var(--pink);color:var(--blk);font-size:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
 .gal span{position:absolute;left:8px;bottom:8px;background:rgba(10,10,12,.78);color:#fff;font-size:14px;padding:4px 10px;border-radius:6px}
@@ -199,7 +202,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
   <div class="body">
     <h2>Verkin</h2>
     <div class="proj" id="gal">{% assign k = 0 %}{% for p in site.data.verkin.verkefni %}{% if p.birta == false %}{% continue %}{% endif %}
-      <div><h3>{{ p.heiti | escape }}</h3>{% if p.lysing %}<p class="soft">{{ p.lysing | escape }}</p>{% endif %}<div class="gal{% if p.numera %} story{% endif %}">{% for m in p.myndir %}{% assign alt = m.alt | default: m.texti | default: p.heiti %}<button data-i="{{ k }}" data-src="{{ m.mynd | escape }}" data-cap="{{ p.heiti | append: ': ' | append: m.texti | escape }}" data-alt="{{ alt | escape }}" aria-label="Opna mynd: {{ alt | escape }}"><img src="{{ m.mynd | escape }}" alt="{{ alt | escape }}" loading="lazy">{% if p.numera %}<b>{{ forloop.index }}</b>{% endif %}{% if m.texti %}<span>{{ m.texti | escape }}</span>{% endif %}</button>{% assign k = k | plus: 1 %}{% endfor %}</div></div>{% endfor %}
+      <div><h3>{{ p.heiti | escape }}</h3>{% if p.lysing %}<p class="soft">{{ p.lysing | escape }}</p>{% endif %}<div class="gal{% if p.numera %} story{% endif %}">{% for m in p.myndir %}{% assign alt = m.alt | default: m.texti | default: p.heiti %}<button{% if m.breid %} class="wide"{% endif %} data-i="{{ k }}" data-src="{{ m.mynd | escape }}" data-cap="{{ p.heiti | append: ': ' | append: m.texti | escape }}" data-alt="{{ alt | escape }}" aria-label="Opna mynd: {{ alt | escape }}"><img src="{{ m.mynd | escape }}" alt="{{ alt | escape }}" loading="lazy">{% if p.numera %}<b>{{ forloop.index }}</b>{% endif %}{% if m.texti %}<span>{{ m.texti | escape }}</span>{% endif %}</button>{% assign k = k | plus: 1 %}{% endfor %}</div></div>{% endfor %}
     </div>
   </div>
 </section>
