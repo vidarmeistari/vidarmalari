@@ -42,9 +42,15 @@ collections:
             label: Myndaflokkar
             label_singular: myndaflokk
             widget: list
-            summary: "{{fields.heiti}}"
+            summary: "{{fields.heiti}}{{fields.birta | ternary('', ' (falinn)')}}"
             add_to_top: true
             fields:
+              - name: birta
+                label: Birta á vef
+                hint: Taktu hakið af til að fela flokkinn án þess að eyða honum.
+                widget: boolean
+                default: true
+                required: false
               - { name: heiti, label: Heiti flokks, widget: string }
               - { name: lysing, label: Lýsing, widget: text, required: false }
               - name: numera

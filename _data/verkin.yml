@@ -1,5 +1,6 @@
 verkefni:
   - heiti: "Nýbygging frá grunni"
+    birta: true
     lysing: "Frá hráum veggjum á verkstað að fullkláraðri íbúð."
     numera: true
     myndir:
@@ -19,6 +20,7 @@ verkefni:
         texti: "Fullklárað"
         alt: "Fullkláruð íbúð með ljósum veggjum og parketi"
   - heiti: "Eldra hús tekið í gegn"
+    birta: true
     lysing: "Unnið í samstarfi við frábæra málara. Hornin í loftinu voru sniðin og sett upp eitt af öðru, nánast listaverk."
     numera: true
     myndir:
@@ -41,6 +43,7 @@ verkefni:
         texti: "Málað"
         alt: "Herbergi málað, gluggi plastaður"
   - heiti: "Spartl og heilspörtlun"
+    birta: true
     lysing: "Gifsveggir og steypa gerð slétt og tilbúin fyrir málningu."
     numera: false
     myndir:
@@ -60,6 +63,7 @@ verkefni:
         texti: "Í vinnslu"
         alt: "Innveggir í vinnslu"
   - heiti: "Dælustöð"
+    birta: true
     lysing: "Rýmið málað og gólfið lakkað."
     numera: false
     myndir:
@@ -73,6 +77,7 @@ verkefni:
         texti: "Dælustöð"
         alt: "Rými í dælustöð með rauðum handriðum"
   - heiti: "Innanhúss"
+    birta: true
     lysing: "Veggir, loft og tréverk á heimilum."
     numera: false
     myndir:
@@ -101,6 +106,7 @@ verkefni:
         texti: "Viðgerð eftir rakaskemmd"
         alt: "Veggur í viðgerð eftir rakaskemmd, slípivél á gólfi"
   - heiti: "Utanhúss"
+    birta: true
     lysing: "Timbur, bárujárn og steinn."
     numera: false
     myndir:
@@ -120,6 +126,7 @@ verkefni:
         texti: "Steinn og tréverk"
         alt: "Hvítt einbýlishús og hvítmálað grindverk í garði"
   - heiti: "Borðstofuborð gert upp"
+    birta: true
     lysing: "Slitin og rispuð borðplata slípuð niður, borið á og gengið frá."
     numera: true
     myndir:

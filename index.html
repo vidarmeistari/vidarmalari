@@ -194,7 +194,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 <section class="panel" id="verk" style="--c:#2f5d7c;--t:#fff;--nc:#e3d6c4;--nt:#1a1715">
   <div class="body">
     <h2>Verkin</h2>
-    <div class="proj" id="gal">{% assign k = 0 %}{% for p in site.data.verkin.verkefni %}
+    <div class="proj" id="gal">{% assign k = 0 %}{% for p in site.data.verkin.verkefni %}{% if p.birta == false %}{% continue %}{% endif %}
       <div><h3>{{ p.heiti | escape }}</h3>{% if p.lysing %}<p class="soft">{{ p.lysing | escape }}</p>{% endif %}<div class="gal{% if p.numera %} story{% endif %}">{% for m in p.myndir %}{% assign alt = m.alt | default: m.texti | default: p.heiti %}<button data-i="{{ k }}" data-src="{{ m.mynd | escape }}" data-cap="{{ p.heiti | append: ': ' | append: m.texti | escape }}" data-alt="{{ alt | escape }}" aria-label="Opna mynd: {{ alt | escape }}"><img src="{{ m.mynd | escape }}" alt="{{ alt | escape }}" loading="lazy">{% if p.numera %}<b>{{ forloop.index }}</b>{% endif %}{% if m.texti %}<span>{{ m.texti | escape }}</span>{% endif %}</button>{% assign k = k | plus: 1 %}{% endfor %}</div></div>{% endfor %}
     </div>
   </div>
