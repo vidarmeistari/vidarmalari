@@ -59,9 +59,6 @@ verkefni:
       - mynd: /img/utveggur.jpg
         texti: Útveggur
         alt: Hvítur útveggur með dökkum sökkli
-      - mynd: /img/grindverk.jpg
-        texti: Steinn og tréverk
-        alt: Hvítt einbýlishús og hvítmálað grindverk í garði
   - birta: true
     heiti: Borðstofuborð gert upp
     lysing: Slitin og rispuð borðplata slípuð niður, borið á og gengið frá.
@@ -79,3 +76,196 @@ verkefni:
       - mynd: /img/bord-4.jpg
         texti: Eftir
         alt: Fullklárað borðstofuborð í stofunni
+  - birta: true
+    heiti: "Sumarhús tekið í gegn að innan"
+    lysing: "Panell, loft, gluggar og hurðir í timburhúsi málað í ljósum litum."
+    numera: true
+    myndir:
+      - mynd: /img/sumarhus-01.jpg
+        texti: "Fyrir"
+        alt: "Ómálaður viðarpanell á veggjum og í lofti sumarhúss"
+      - mynd: /img/sumarhus-02.jpg
+        texti: "Hurðir fyrir"
+        alt: "Ómálaðar furuhurðir í plöstuðu rými"
+      - mynd: /img/sumarhus-03.jpg
+        texti: "Undirbúningur"
+        alt: "Sprautuvél, málningarfötur og verkfæri á plöstuðu gólfi"
+      - mynd: /img/sumarhus-04.jpg
+        texti: "Efnið klárt"
+        alt: "Fötur af grunni og málningu"
+      - mynd: /img/sumarhus-05.jpg
+        texti: "Loftið grunnað"
+        alt: "Panelloft hálfgrunnað hvítt"
+      - mynd: /img/sumarhus-06.jpg
+        texti: "Loftið"
+        alt: "Hvítmálað panelloft með bitum"
+      - mynd: /img/sumarhus-07.jpg
+        texti: "Hurðir málaðar"
+        alt: "Hvítmálaðar hurðir standa upp við vegg"
+      - mynd: /img/sumarhus-08.jpg
+        texti: "Eldhúsið"
+        alt: "Eldhúskrókur með hvítum panel, skápar plastaðir"
+      - mynd: /img/sumarhus-09.jpg
+        texti: "Á lokametrunum"
+        alt: "Ljósgrár panell og hvítt loft, viðargluggar"
+      - mynd: /img/sumarhus-10.jpg
+        texti: "Gluggi"
+        alt: "Hvítmálaður gluggi á ljósgráum panelvegg"
+      - mynd: /img/sumarhus-11.jpg
+        texti: "Fullklárað"
+        alt: "Fullklárað herbergi með ljósgráum panel og hvítum gluggum"
+      - mynd: /img/sumarhus-12.jpg
+        texti: "Ný hurð"
+        alt: "Hvít innihurð í hvítum karmi"
+      - mynd: /img/sumarhus-13.jpg
+        texti: "Snyrting fyrir"
+        alt: "Snyrting með ómálaðri viðarhurð og gluggakarmi"
+      - mynd: /img/sumarhus-14.jpg
+        texti: "Snyrting eftir"
+        alt: "Snyrting með hvítri hurð og hvítum gluggakarmi"
+  - birta: true
+    heiti: "Íþróttahús Grindavíkurbæjar"
+    lysing: "Bitar og veggir málaðir og viðarrimlarnir í salnum bæsaðir með panellakki."
+    numera: false
+    myndir:
+      - mynd: /img/ithrottahus-1.jpg
+        texti: "Málað í hæð"
+        alt: "Málari á vinnupalli málar svarta bita undir áhorfendapöllum"
+      - mynd: /img/ithrottahus-2.jpg
+        texti: "Bitarnir"
+        alt: "Svartmálaðir bitar meðfram steyptum vegg í íþróttasal"
+      - mynd: /img/ithrottahus-3.jpg
+        texti: "Rimlarnir bæsaðir"
+        breid: true
+        alt: "Íþróttasalur með bæsuðum viðarrimlum á veggjum"
+      - mynd: /img/ithrottahus-4.jpg
+        texti: "Verk í vinnslu"
+        breid: true
+        alt: "Íþróttasalurinn séður yfir völlinn, börn á æfingu"
+      - mynd: /img/ithrottahus-5.jpg
+        texti: "Salurinn"
+        alt: "Parketgólf og viðarrimlar í íþróttasalnum"
+  - birta: true
+    heiti: "Hættuleg efni og þröng rými"
+    lysing: "Stundum fær maður extra hættuleg efni. Sýruvaskklefi málaður að innan og loftræstikerfi slípað upp og málað að innan."
+    numera: false
+    myndir:
+      - mynd: /img/haettuleg-1.jpg
+        texti: "Sýruvaskklefinn"
+        alt: "Sýruvaskklefi með efnafötum á gólfi fyrir málun"
+      - mynd: /img/haettuleg-2.jpg
+        texti: "Klefinn í vinnslu"
+        alt: "Vinnupallur í hálfmáluðum klefa"
+      - mynd: /img/haettuleg-3.jpg
+        texti: "Sprautað í fullum hlífðarbúnaði"
+        alt: "Málari í hlífðargalla og með grímu við sprautuvél"
+      - mynd: /img/haettuleg-4.jpg
+        texti: "Inni í loftræstikerfinu"
+        alt: "Málari með öndunargrímu að vinna inni í þröngri loftrás"
+  - birta: true
+    heiti: "Vandaður frágangur"
+    lysing: "Stigaveggur sniðinn með tröppunum, veggir málaðir og kíttað með hágæða parketkítti í einbýlishúsi."
+    numera: false
+    myndir:
+      - mynd: /img/fragangur-1.jpg
+        texti: "Í vinnslu"
+        alt: "Stigaveggur í vinnslu meðfram eikartröppum"
+      - mynd: /img/fragangur-2.jpg
+        texti: "Undir stiganum"
+        alt: "Stigi og veggur séð frá gólfi"
+      - mynd: /img/fragangur-3.jpg
+        texti: "Stiginn"
+        alt: "Eikarstigi með máluðum stigavegg"
+      - mynd: /img/fragangur-4.jpg
+        texti: "Skurður eftir að tröppur voru kíttaðar með hágæða parketkítti"
+        alt: "Kíttaðar tröppur við málaðan vegg"
+      - mynd: /img/fragangur-5.jpg
+        texti: "Eldhúseyja kíttuð við parket"
+        alt: "Eldhúseyja kíttuð við parketgólf"
+      - mynd: /img/fragangur-6.jpg
+        texti: "Frágangur við gólf"
+        alt: "Ljósblár veggur og hvítur gólflisti við eikarparket"
+  - birta: true
+    heiti: "Epoxý á gólf"
+    lysing: "Steypt gólf undirbúið og epoxýborið."
+    numera: true
+    myndir:
+      - mynd: /img/epoxy-1.jpg
+        texti: "Fyrir"
+        alt: "Rými með óunnu steyptu gólfi og verkfærum"
+      - mynd: /img/epoxy-2.jpg
+        texti: "Tilbúið undir epoxý"
+        alt: "Tómt rými með hreinu steyptu gólfi"
+      - mynd: /img/epoxy-3.jpg
+        texti: "Undirbúningur"
+        alt: "Hitablásari á steyptu gólfi"
+      - mynd: /img/epoxy-4.jpg
+        texti: "Eftir"
+        alt: "Ljósgrátt epoxýgólf í fullkláruðu rými"
+  - birta: true
+    heiti: "Laxeldi sílanborið"
+    lysing: "Steyptir útveggir sílanbornir úr lyftu til að verja steypuna gegn raka."
+    numera: false
+    myndir:
+      - mynd: /img/laxeldi-1.jpg
+        texti: "Stöðin"
+        breid: true
+        alt: "Steypt hús laxeldisstöðvar með bláu þaki, víðmynd"
+      - mynd: /img/laxeldi-2.jpg
+        texti: "Úr lyftunni"
+        alt: "Steyptur útveggur séður úr körfulyftu"
+      - mynd: /img/laxeldi-3.jpg
+        texti: "Hliðin"
+        alt: "Langhlið hússins með bláum innkeyrsludyrum"
+      - mynd: /img/laxeldi-4.jpg
+        texti: "Langveggurinn"
+        alt: "Langur steyptur útveggur undir bláum þakkanti"
+  - birta: true
+    heiti: "Nýtt handrið"
+    lysing: "Nýtt timburhandrið grunnað með glærri olíu og síðan borið á það Drygolin útiefni."
+    numera: true
+    myndir:
+      - mynd: /img/handrid-1.jpg
+        texti: "Fyrir"
+        alt: "Steyptar útitröppur með nýju ómeðhöndluðu timburhandriði"
+      - mynd: /img/handrid-2.jpg
+        texti: "Óunnið timbur"
+        alt: "Ómeðhöndlað timburhandrið við útitröppur"
+      - mynd: /img/handrid-3.jpg
+        texti: "Eftir"
+        alt: "Grámálað handrið við steyptar útitröppur"
+  - birta: true
+    heiti: "Nýtt fjölbýlishús"
+    lysing: "10 íbúðir í nýju fjölbýlishúsi fullunnar."
+    numera: false
+    myndir:
+      - mynd: /img/fjolbyli-1.jpg
+        texti: "Húsið"
+        breid: true
+        alt: "Nýtt tveggja hæða fjölbýlishús í snjó"
+      - mynd: /img/fjolbyli-2.jpg
+        texti: "Lokaumferð"
+        alt: "Pensill og málningardós við glugga í nýrri íbúð"
+      - mynd: /img/fjolbyli-3.jpg
+        texti: "Veggir og bitar"
+        alt: "Ljós veggur og svartmálaðir bitar"
+  - birta: true
+    heiti: "Einbýlishús í Mosfellsbæ"
+    lysing: "Húsið hafði verið sílanborið af eiganda. Það var grunnað með olíugrunni og málað tvær umferðir með útimálningu."
+    numera: true
+    myndir:
+      - mynd: /img/mosfellsbaer-1.jpg
+        texti: "Fyrir"
+        breid: true
+        alt: "Grátt steinhús fyrir málun"
+      - mynd: /img/mosfellsbaer-2.jpg
+        texti: "Bílskúrinn fyrir"
+        breid: true
+        alt: "Gráir útveggir bílskúrsins fyrir málun"
+      - mynd: /img/mosfellsbaer-3.jpg
+        texti: "Framhliðin fyrir"
+        breid: true
+        alt: "Framhlið hússins fyrir málun"
+      - mynd: /img/grindverk.jpg
+        texti: "Eftir"
+        alt: "Hvítt einbýlishús og hvítmálað grindverk í garði"
