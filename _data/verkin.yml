@@ -42,26 +42,6 @@ verkefni:
       - mynd: /img/eldra-6-heil.jpg
         texti: Málað
         alt: Herbergi málað, gluggi plastaður
-  - birta: true
-    heiti: Spartl og heilspörtlun
-    lysing: Gifsveggir og steypa gerð slétt og tilbúin fyrir málningu.
-    numera: false
-    myndir:
-      - mynd: /img/spartl.jpg
-        texti: Spartl
-        alt: Spartlaðir gifsveggir í nýbyggingu
-      - mynd: /img/spartl-2.jpg
-        texti: Spartl
-        alt: Spartlaðir gifsveggir með hurðaropi
-      - mynd: /img/sprautun.jpg
-        texti: Heilspörtlun
-        alt: Heilspörtlun með sprautuvél í nýbyggingu
-      - mynd: /img/sprautun-2.jpg
-        texti: Heilspörtlun
-        alt: Sprautuvél og stigi í rými sem verið er að heilspartla
-      - mynd: /img/innveggir.jpg
-        texti: Í vinnslu
-        alt: Innveggir í vinnslu
   - birta: false
     heiti: Dælustöð
     lysing: Rýmið málað og gólfið lakkað.
