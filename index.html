@@ -212,6 +212,8 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 .meg-pro p{margin:0 0 16px;font-weight:800;font-size:clamp(19px,2.4vw,23px);line-height:1.15}
 .meg-pro button{min-height:44px;padding:0 24px;border-radius:999px;border:0;background:#1a1715;color:#fbf8f4;font:600 16px/1 Archivo,system-ui,sans-serif;cursor:pointer}
 .meg-pro button:hover{background:#ef7bac;color:#0a0a0c}
+.meg-pro .nei{display:block;margin:10px auto 0;min-height:44px;background:transparent;color:#1a1715;text-decoration:underline;padding:0 12px}
+.meg-pro .nei:hover{background:transparent;color:#c2427c}
 .meg.auto .meg-pic canvas{cursor:default}
 @keyframes megp{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.meg-pro{animation:none}}
@@ -572,12 +574,16 @@ function finish(t){
   btn.aftur.disabled=false;say(t);
 }
 // „Viltu ekki bara fá fagmann?“ Eina svarið er já, og þá klárar fagmaðurinn verkið sjálfur
-let playStart=0,strikes=0,offered=false,auto=null;
+let playStart=0,strikes=0,offered=0,auto=null;
 const pro=document.createElement('div');pro.className='meg-pro';pro.hidden=true;
-pro.innerHTML='<div role="dialog" aria-modal="false" aria-labelledby="meg-pro-q"><p id="meg-pro-q">Viltu ekki bara fá fagmann?</p><button type="button">Já takk</button></div>';
+pro.innerHTML='<div role="dialog" aria-modal="false" aria-labelledby="meg-pro-q"><p id="meg-pro-q"></p><button type="button" class="ja"></button><button type="button" class="nei"></button></div>';
 pic.appendChild(pro);
-const proBtn=pro.querySelector('button');
-function offer(){offered=true;cur.style.display='none';pro.hidden=false;try{proBtn.focus({preventScroll:true})}catch(_){}}
+const proBtn=pro.querySelector('.ja'),proNo=pro.querySelector('.nei'),proQ=pro.querySelector('p');
+// 1: fyrsta boð, 2: hafnað og beðið í 7 sekúndur, 3: seinna boð, 4: hafnað aftur
+let declinedAt=0;
+const ASK=[,['Viltu ekki bara fá fagmann?','Já takk','Nei, ég held áfram'],,['Ertu alveg viss um að þú viljir ekki hjálp?','Fá fagmann','Ég held áfram']];
+function offer(){offered=offered?3:1;const a=ASK[offered];proQ.textContent=a[0];proBtn.textContent=a[1];proNo.textContent=a[2];cur.style.display='none';pro.hidden=false;try{proBtn.focus({preventScroll:true})}catch(_){}}
+proNo.addEventListener('click',()=>{pro.hidden=true;if(offered===1){offered=2;declinedAt=performance.now();say('Gott og vel, haltu áfram. Rólega og jafnt.')}else{offered=4;say('Þú ert harðjaxl. Kláraðu þetta þá!')}});
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 function plan(){
   const q=[],cols=(B,top)=>{const n=Math.ceil(W/(B*.8));return Array.from({length:n},(_,i)=>(i+.5)*W/n)};
@@ -611,7 +617,7 @@ function autoStep(now){
 function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)}
 function pick(t){
   if(auto)return;
-  if(t==='aftur'){playStart=0;strikes=0;offered=false;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
+  if(t==='aftur'){playStart=0;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
     root.classList.remove('clean','armed');btn.leysir.disabled=false;btn.skafa.disabled=true;bar.style.width='0';
     for(const k of['leysir','skafa'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
@@ -625,7 +631,7 @@ Object.entries(btn).forEach(([k,b])=>b.addEventListener('click',()=>pick(k)));
 function loop(){
   const now=performance.now();
   if(auto)autoStep(now);
-  else if(!offered&&!done&&!down&&playStart&&(now-playStart>25000||strikes>=3))offer();
+  else if(!done&&!down&&pro.hidden&&((!offered&&playStart&&(now-playStart>25000||strikes>=3))||(offered===2&&now-declinedAt>7000)))offer();
   if(drips.length){const g=g2(solv);g.strokeStyle='rgba(0,0,0,.6)';g.lineCap='round';
     drips=drips.filter(dp=>{const ny=dp.y+dp.v;g.lineWidth=dp.w;g.beginPath();g.moveTo(dp.x,dp.y);g.lineTo(dp.x,ny);g.stroke();dp.y=ny;dp.left-=dp.v;dp.v*=.97;dp.w*=.995;
       if(dp.left<=0||dp.v<.3*s){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(dp.x,dp.y,dp.w*.9,0,7);g.fill();return false}return true});dirty=true}
