@@ -625,7 +625,7 @@ Object.entries(btn).forEach(([k,b])=>b.addEventListener('click',()=>pick(k)));
 function loop(){
   const now=performance.now();
   if(auto)autoStep(now);
-  else if(!offered&&!done&&!down&&playStart&&(now-playStart>45000||strikes>=3))offer();
+  else if(!offered&&!done&&!down&&playStart&&(now-playStart>25000||strikes>=3))offer();
   if(drips.length){const g=g2(solv);g.strokeStyle='rgba(0,0,0,.6)';g.lineCap='round';
     drips=drips.filter(dp=>{const ny=dp.y+dp.v;g.lineWidth=dp.w;g.beginPath();g.moveTo(dp.x,dp.y);g.lineTo(dp.x,ny);g.stroke();dp.y=ny;dp.left-=dp.v;dp.v*=.97;dp.w*=.995;
       if(dp.left<=0||dp.v<.3*s){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(dp.x,dp.y,dp.w*.9,0,7);g.fill();return false}return true});dirty=true}
