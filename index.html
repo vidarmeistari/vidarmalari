@@ -206,6 +206,15 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 .meg-bar{height:6px;border-radius:3px;background:rgba(26,23,21,.12);margin-top:10px;overflow:hidden}
 .meg-bar i{display:block;height:100%;width:0;background:#ef7bac;transition:width .3s}
 @media(prefers-reduced-motion:reduce){.meg-pic canvas,.meg-pic .me{transition:none!important}.meg-tools button.nudge{animation:none}}
+.meg-pro{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;border-radius:14px;background:rgba(10,10,12,.38);animation:megp .35s ease}
+.meg-pro[hidden]{display:none}
+.meg-pro div{background:#fbf8f4;color:#1a1715;border-radius:14px;padding:22px 22px 20px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.35);max-width:100%}
+.meg-pro p{margin:0 0 16px;font-weight:800;font-size:clamp(19px,2.4vw,23px);line-height:1.15}
+.meg-pro button{min-height:44px;padding:0 24px;border-radius:999px;border:0;background:#1a1715;color:#fbf8f4;font:600 16px/1 Archivo,system-ui,sans-serif;cursor:pointer}
+.meg-pro button:hover{background:#ef7bac;color:#0a0a0c}
+.meg.auto .meg-pic canvas{cursor:default}
+@keyframes megp{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.meg-pro{animation:none}}
 </style>
 </head>
 <body>
@@ -489,9 +498,9 @@ function steer(a,b){
 }
 function sweep(g,a,b,B){const nx=-Math.sin(ang)*B/2,ny=Math.cos(ang)*B/2;g.beginPath();g.moveTo(a[0]+nx,a[1]+ny);g.lineTo(a[0]-nx,a[1]-ny);g.lineTo(b[0]-nx,b[1]-ny);g.lineTo(b[0]+nx,b[1]+ny);g.closePath()}
 // þriggja tommu flatur pensill: hár fyrir hár
-function brush(a,b){
+function brush(a,b,k=1){
   steer(a,b);const g=g2(solv),B=BW(),nx=-Math.sin(ang),ny=Math.cos(ang);
-  g.fillStyle='rgba(0,0,0,.14)';sweep(g,a,b,B*.92);g.fill();
+  g.fillStyle=`rgba(0,0,0,${Math.min(1,.14*k)})`;sweep(g,a,b,B*.92);g.fill();
   g.lineCap='round';
   for(const br of bristles){const o=br.o*B;g.strokeStyle=`rgba(0,0,0,${br.a})`;g.lineWidth=br.w*s;g.beginPath();g.moveTo(a[0]+nx*o,a[1]+ny*o);g.lineTo(b[0]+nx*o,b[1]+ny*o);g.stroke()}
   if(Math.random()<.04&&drips.length<14){const o=(Math.random()-.5)*B;drips.push({x:b[0]+nx*o,y:b[1]+ny*o,v:(2+Math.random()*2)*s,w:(2+Math.random()*3)*s,left:(25+Math.random()*70)*s})}
@@ -503,7 +512,7 @@ function scrape(a,b,eff){
   const g=g2(scr);g.globalAlpha=.7*eff;g.drawImage(tmp,0,0);g.globalAlpha=1;
   const p=g2(solv).getImageData(Math.max(0,Math.min(W-1,b[0]|0)),Math.max(0,Math.min(H-1,b[1]|0)),1,1).data[3];
   hard=p<30?hard+1:0;
-  if(hard===25)say(used?'Hér er málningin enn hörð. Berðu meiri leysi á og leyfðu honum að vinna.':'Málningin er hörð. Byrjaðu á penslinum með leysinum.');
+  if(hard===25&&!auto){strikes++;say(used?'Hér er málningin enn hörð. Berðu meiri leysi á og leyfðu honum að vinna.':'Málningin er hörð. Byrjaðu á penslinum með leysinum.')}
 }
 function progress(){
   const c=document.createElement('canvas');c.width=30;c.height=36;const g=g2(c);
@@ -518,7 +527,7 @@ function apply(a,b,e){
     if(!used){used=true;btn.skafa.disabled=false;say('Sjáðu, málningin er farin að krumpast. Penslaðu vel og náðu svo í sköfuna.')}}
   else{
     const bb=cv.getBoundingClientRect(),dist=Math.hypot(b[0]-a[0],b[1]-a[1])*bb.width/W,dt=Math.max(8,e.timeStamp-lastT),v=dist/dt;
-    let eff=1;if(v>1.1){eff=.3;if(e.timeStamp-fastT>4000){fastT=e.timeStamp;say(['Rólegur! Vönduð vinna tekur tíma. Dragðu sköfuna hægar.','Of hratt! Skafan bítur betur ef þú ferð rólega.','Hægar og jafnt, þannig skilar maður góðu verki.'][Math.random()*3|0])}}
+    let eff=1;if(v>1.1){eff=.3;if(e.timeStamp-fastT>4000){fastT=e.timeStamp;strikes++;say(['Rólegur! Vönduð vinna tekur tíma. Dragðu sköfuna hægar.','Of hratt! Skafan bítur betur ef þú ferð rólega.','Hægar og jafnt, þannig skilar maður góðu verki.'][Math.random()*3|0])}}
     scrape(a,b,eff)}
   lastT=e.timeStamp;dirty=true;
 }
@@ -526,7 +535,10 @@ let curTool='';
 function showCur(e){
   if(e)lastE=e;e=lastE;
   if(!e||!tool||done||(e.pointerType!=='mouse'&&!down)){cur.style.display='none';return}
-  const bb=cv.getBoundingClientRect(),x=e.clientX-bb.left,y=e.clientY-bb.top,k=bb.width/W,sp=SPR[tool];
+  const bb=cv.getBoundingClientRect();place(e.clientX-bb.left,e.clientY-bb.top);
+}
+function place(x,y){
+  const k=cv.getBoundingClientRect().width/W,sp=SPR[tool];
   if(curTool!==tool){cur.innerHTML=sp.svg;curTool=tool}
   const w=(tool==='leysir'?BW()*120/116:SW())*k,h=w*sp.vh/sp.vw;
   cur.style.width=w+'px';cur.style.height=h+'px';
@@ -535,14 +547,15 @@ function showCur(e){
   cur.style.display='block';
 }
 cv.addEventListener('pointerdown',e=>{
-  if(done)return;
+  if(done||auto||!pro.hidden)return;
   if(!tool){say('Veldu fyrst pensilinn með leysinum hér fyrir neðan.');btn.leysir.classList.remove('nudge');void btn.leysir.offsetWidth;btn.leysir.classList.add('nudge');return}
+  if(!playStart)playStart=e.timeStamp;
   e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}getSelection()?.removeAllRanges();document.documentElement.classList.add('meg-drag');last=pos(e);lastT=e.timeStamp;
   trail=[last];
   bristles=Array.from({length:34},()=>({o:Math.random()-.5,a:.07+Math.random()*.14,w:1+Math.random()*2.5}));
   apply(last,[last[0]+.1,last[1]+.1],e);showCur(e);
 });
-cv.addEventListener('pointermove',e=>{if(down){const p=pos(e);apply(last,p,e);last=p}showCur(e)});
+cv.addEventListener('pointermove',e=>{if(auto)return;if(down){const p=pos(e);apply(last,p,e);last=p}showCur(e)});
 document.addEventListener('selectstart',e=>{if(down)e.preventDefault()});
 const up=()=>{document.documentElement.classList.remove('meg-drag');if(!down)return;down=false;showCur();check()};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',up);window.addEventListener('pointerup',up);window.addEventListener('blur',up);
@@ -551,12 +564,54 @@ const TIPS=[[.25,'Góð byrjun. Haltu sköfunni jafnt og taktu eitt lag í einu.
 function check(){
   if(done)return;const p=progress()/.9;bar.style.width=Math.min(100,Math.round(p*100))+'%';
   while(stage<TIPS.length&&p>=TIPS[stage][0]){say(TIPS[stage][1]);stage++}
-  if(p>=.995){done=true;tool=null;root.classList.remove('armed');root.classList.add('clean');cur.style.display='none';
-    for(const k of['leysir','skafa']){btn[k].setAttribute('aria-pressed','false');btn[k].disabled=true}
-    say('Þarna er ég! Takk fyrir vandaða vinnu. Svona vinn ég líka: undirvinnan skiptir öllu.')}
+  if(p>=.995)finish('Þarna er ég! Takk fyrir vandaða vinnu. Svona vinn ég líka: undirvinnan skiptir öllu.');
 }
+function finish(t){
+  done=true;auto=null;tool=null;root.classList.remove('armed','auto');root.classList.add('clean');cur.style.display='none';bar.style.width='100%';
+  for(const k of['leysir','skafa']){btn[k].setAttribute('aria-pressed','false');btn[k].disabled=true}
+  btn.aftur.disabled=false;say(t);
+}
+// „Viltu ekki bara fá fagmann?“ Eina svarið er já, og þá klárar fagmaðurinn verkið sjálfur
+let playStart=0,strikes=0,offered=false,auto=null;
+const pro=document.createElement('div');pro.className='meg-pro';pro.hidden=true;
+pro.innerHTML='<div role="dialog" aria-modal="false" aria-labelledby="meg-pro-q"><p id="meg-pro-q">Viltu ekki bara fá fagmann?</p><button type="button">Já takk</button></div>';
+pic.appendChild(pro);
+const proBtn=pro.querySelector('button');
+function offer(){offered=true;cur.style.display='none';pro.hidden=false;try{proBtn.focus({preventScroll:true})}catch(_){}}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function plan(){
+  const q=[],cols=(B,top)=>{const n=Math.ceil(W/(B*.8));return Array.from({length:n},(_,i)=>(i+.5)*W/n)};
+  for(const x of cols(BW()))q.push({tool:'leysir',a:[x,-H*.03],b:[x,H*1.03],dur:850});
+  for(const x of cols(SW()))q.push({tool:'skafa',a:[x,-H*.03],b:[x,H*1.03],dur:1050});
+  return q}
+proBtn.addEventListener('click',()=>{
+  pro.hidden=true;down=false;tool=null;root.classList.remove('armed');root.classList.add('auto');
+  for(const k of['leysir','skafa','aftur']){btn[k].disabled=true;btn[k].setAttribute('aria-pressed','false')}
+  const q=plan();auto={q,i:0,ph:'move',t0:performance.now(),from:last||[W/2,H*.4],p:null};
+  if(!used){used=true}
+  say('Fagmaðurinn tekur við. Fyrst leysir, jafnt og skipulega yfir allan flötinn.');
+});
+function autoStep(now){
+  const A=auto,sg=A.q[A.i];
+  if(!sg){finish('Þarna er ég! Svona gerir fagmaður þetta, rólega og skipulega. Hafðu samband ef þín hurð þarf sömu meðferð.');return}
+  if(tool!==sg.tool){tool=sg.tool;if(tool==='skafa')say('Svo skafan. Ein jöfn umferð í einu, aldrei að flýta sér.')}
+  if(A.ph==='move'){
+    const t=Math.min(1,(now-A.t0)/320),e=ease(t),x=A.from[0]+(sg.a[0]-A.from[0])*e,y=A.from[1]+(sg.a[1]-A.from[1])*e;
+    ang=Math.PI/2;placeInt(x,y);
+    if(t>=1){A.ph='stroke';A.t0=now;A.p=sg.a.slice();trail=[A.p];ang=Math.PI/2;
+      bristles=Array.from({length:34},()=>({o:Math.random()-.5,a:.2+Math.random()*.3,w:1+Math.random()*2.5}))}
+  }else{
+    const t=Math.min(1,(now-A.t0)/sg.dur),e=ease(t),p=[sg.a[0]+(sg.b[0]-sg.a[0])*e,sg.a[1]+(sg.b[1]-sg.a[1])*e];
+    if(sg.tool==='leysir')brush(A.p,p,4.5);else scrape(A.p,p,1.45);
+    ang=Math.PI/2;A.p=p;placeInt(p[0],p[1]);dirty=true;
+    bar.style.width=Math.round((A.i+t)/A.q.length*100)+'%';
+    if(t>=1){A.from=sg.b;A.i++;A.ph='move';A.t0=now}
+  }
+}
+function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)}
 function pick(t){
-  if(t==='aftur'){g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
+  if(auto)return;
+  if(t==='aftur'){playStart=0;strikes=0;offered=false;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
     root.classList.remove('clean','armed');btn.leysir.disabled=false;btn.skafa.disabled=true;bar.style.width='0';
     for(const k of['leysir','skafa'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
@@ -568,6 +623,9 @@ function pick(t){
 const INTRO='Þessi gamla hurð hefur verið máluð allt of oft án þess að vera pússuð. Leystu málninguna upp og skafðu hana af.';
 Object.entries(btn).forEach(([k,b])=>b.addEventListener('click',()=>pick(k)));
 function loop(){
+  const now=performance.now();
+  if(auto)autoStep(now);
+  else if(!offered&&!done&&!down&&playStart&&(now-playStart>45000||strikes>=3))offer();
   if(drips.length){const g=g2(solv);g.strokeStyle='rgba(0,0,0,.6)';g.lineCap='round';
     drips=drips.filter(dp=>{const ny=dp.y+dp.v;g.lineWidth=dp.w;g.beginPath();g.moveTo(dp.x,dp.y);g.lineTo(dp.x,ny);g.stroke();dp.y=ny;dp.left-=dp.v;dp.v*=.97;dp.w*=.995;
       if(dp.left<=0||dp.v<.3*s){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(dp.x,dp.y,dp.w*.9,0,7);g.fill();return false}return true});dirty=true}
