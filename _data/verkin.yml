@@ -2,7 +2,7 @@ verkefni:
   - birta: true
     heiti: Sumarhús tekið í gegn að innan
     lysing: Panell, loft, gluggar og hurðir í timburhúsi málað í ljósum litum.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/sumarhus-01.jpg
         texti: Fyrir
@@ -49,7 +49,7 @@ verkefni:
   - birta: true
     heiti: Nýbygging frá grunni
     lysing: Frá hráum veggjum á verkstað að fullkláraðri íbúð.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/nyb-hverfi.jpg
         texti: Nýtt hverfi
@@ -69,7 +69,7 @@ verkefni:
   - birta: true
     heiti: Borðstofuborð gert upp
     lysing: Slitin og rispuð borðplata slípuð niður, borið á og gengið frá.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/bord-1.jpg
         texti: Fyrir
@@ -109,7 +109,7 @@ verkefni:
   - birta: true
     heiti: Eldra hús tekið í gegn
     lysing: Unnið í samstarfi við frábæra málara. Hornin í loftinu voru sniðin og sett upp eitt af öðru, nánast listaverk.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/eldra-1.jpg
         texti: Hornalistar
@@ -149,7 +149,7 @@ verkefni:
   - birta: true
     heiti: Nýtt handrið
     lysing: Nýtt timburhandrið grunnað með glærri olíu og síðan borið á það Drygolin útiefni.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/handrid-1.jpg
         texti: Fyrir
@@ -202,7 +202,7 @@ verkefni:
   - birta: true
     heiti: Epoxý á gólf
     lysing: Steypt gólf undirbúið og epoxýborið.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/epoxy-1.jpg
         texti: Fyrir
@@ -219,7 +219,7 @@ verkefni:
   - birta: true
     heiti: Einbýlishús í Mosfellsbæ
     lysing: Húsið hafði verið sílanborið af eiganda. Það var grunnað með olíugrunni og málað tvær umferðir með útimálningu.
-    numera: true
+    numera: false
     myndir:
       - mynd: /img/mosfellsbaer-1.jpg
         texti: Fyrir
