@@ -516,8 +516,9 @@ function draw(){
 const BW=()=>W*.19,SW=()=>W*.17;
 // stöðugt verkfæri: stefnan er mæld yfir smá vegalengd svo titringur til hliðar jafnast út, en snúningur er fljótur
 let trail=[];
+let steerOff=false;
 function steer(a,b){
-  trail.push(b);let back=null,d=0;
+  if(steerOff)return;trail.push(b);let back=null,d=0;
   for(let i=trail.length-2;i>=0;i--){d+=Math.hypot(trail[i+1][0]-trail[i][0],trail[i+1][1]-trail[i][1]);if(d>=(tool==='skafa'?18:12)*s){back=trail[i];trail=trail.slice(i);break}}
   if(!back)return;
   const dx=b[0]-back[0],dy=b[1]-back[1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -549,8 +550,12 @@ function progress(){
   return n/(dd.length/4);
 }
 function say(t){msg.textContent=t}
-function pos(e){const bb=cv.getBoundingClientRect();return[(e.clientX-bb.left)*W/bb.width,(e.clientY-bb.top)*H/bb.height]}
+// verkfærið er haldið um mitt skaftið; snertipunkturinn (hárin/blaðið) er aftan við fingurinn
+function fpos(e){const bb=cv.getBoundingClientRect(),k=bb.width/W;return[(e.clientX-bb.left)/k,(e.clientY-bb.top)/k]}
+let lastF=null;
+function pos(e){const bb=cv.getBoundingClientRect(),k=bb.width/W,o=tool?reach():[0,0];return[(e.clientX-bb.left-o[0])/k,(e.clientY-bb.top-o[1])/k]}
 function apply(a,b,e){
+  if(done)return;
   if(tool==='leysir'){brush(a,b);
     if(!used){used=true;btn.skafa.disabled=false;say('Sjáðu, málningin er farin að krumpast. Penslaðu vel og náðu svo í sköfuna.')}}
   else{
@@ -563,27 +568,40 @@ let curTool='';
 function showCur(e){
   if(e)lastE=e;e=lastE;
   if(!e||!tool||done||(e.pointerType!=='mouse'&&!down)){cur.style.display='none';return}
-  const bb=cv.getBoundingClientRect();place(e.clientX-bb.left,e.clientY-bb.top);
+  const bb=cv.getBoundingClientRect(),o=reach();place(e.clientX-bb.left-o[0],e.clientY-bb.top-o[1]);
 }
+// þrívídd: verkfærið hallar inn að hurðinni (rotateX í fjarvídd), hárin fjær, skaftið nær
+const GRIP={leysir:262,skafa:322},PK=2.2;
+let tilt=30,spd=0;
+function geo(){
+  const sp=SPR[tool],k=cv.getBoundingClientRect().width/W,th=tilt*Math.PI/180,gy=GRIP[tool];
+  const st=1/(1+gy*Math.sin(th)/(PK*sp.vh)),w=(tool==='leysir'?BW()*120/116:SW())*k/st,h=w*sp.vh/sp.vw,d=gy*w/sp.vw;
+  return{sp,w,h,d,P:PK*h,L:d*Math.cos(th)*st}}
+function reach(){const L=geo().L;return[L*Math.cos(ang),L*Math.sin(ang)]}
 function place(x,y){
-  const k=cv.getBoundingClientRect().width/W,sp=SPR[tool];
+  const sp=SPR[tool];
   if(curTool!==tool){cur.innerHTML=sp.svg;curTool=tool}
-  const w=(tool==='leysir'?BW()*120/116:SW())*k,h=w*sp.vh/sp.vw;
-  cur.style.width=w+'px';cur.style.height=h+'px';
-  const ra=ang-Math.PI/2;
-  cur.style.transform=`translate(${x-w/2}px,${y}px) rotate(${ra*180/Math.PI}deg)`;
+  const on=down||!!auto,tgt=on?(tool==='leysir'?50:46)+Math.min(14,spd*9):24;
+  tilt+=(tgt-tilt)*.3;
+  const g=geo(),gx=x+g.L*Math.cos(ang),gy=y+g.L*Math.sin(ang),ra=ang-Math.PI/2,lift=on?0:1;
+  cur.style.width=g.w+'px';cur.style.height=g.h+'px';cur.style.transformOrigin=`50% ${g.d}px`;
+  cur.style.transform=`translate(${gx-g.w/2}px,${gy-g.d}px) rotate(${ra*180/Math.PI}deg) perspective(${g.P}px) rotateX(${tilt}deg)`;
+  cur.style.filter=`drop-shadow(${3+lift*7}px ${5+lift*12}px ${4+lift*8}px rgba(0,0,0,${.45-lift*.15}))`;
   cur.style.display='block';
 }
 cv.addEventListener('pointerdown',e=>{
   if(done||auto||!pro.hidden)return;
   if(!tool){say('Veldu fyrst pensilinn með leysinum hér fyrir neðan.');btn.leysir.classList.remove('nudge');void btn.leysir.offsetWidth;btn.leysir.classList.add('nudge');return}
   if(!playStart){playStart=performance.now();gc('byrjar','Leikur byrjaður')}
-  e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}getSelection()?.removeAllRanges();document.documentElement.classList.add('meg-drag');last=pos(e);lastT=e.timeStamp;
-  trail=[last];
+  e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}getSelection()?.removeAllRanges();document.documentElement.classList.add('meg-drag');lastF=fpos(e);last=pos(e);lastT=e.timeStamp;
+  trail=[lastF];
   bristles=Array.from({length:34},()=>({o:Math.random()-.5,a:.07+Math.random()*.14,w:1+Math.random()*2.5}));
-  apply(last,[last[0]+.1,last[1]+.1],e);showCur(e);
+  steerOff=true;apply(last,[last[0]+.1,last[1]+.1],e);steerOff=false;showCur(e);
 });
-cv.addEventListener('pointermove',e=>{if(auto)return;if(down){const p=pos(e);apply(last,p,e);last=p}showCur(e)});
+let lastM=null;
+cv.addEventListener('pointermove',e=>{if(auto)return;
+  if(lastM){const dt=Math.max(8,e.timeStamp-lastM[2]);spd=spd*.7+.3*Math.hypot(e.clientX-lastM[0],e.clientY-lastM[1])/dt}lastM=[e.clientX,e.clientY,e.timeStamp];
+  if(down){const f=fpos(e);steer(lastF,f);lastF=f;const p=pos(e);steerOff=true;apply(last,p,e);steerOff=false;last=p}showCur(e)});
 document.addEventListener('selectstart',e=>{if(down)e.preventDefault()});
 const up=()=>{document.documentElement.classList.remove('meg-drag');if(!down)return;down=false;showCur();check()};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',up);window.addEventListener('pointerup',up);window.addEventListener('blur',up);
@@ -707,6 +725,7 @@ function loop(){
     drips=drips.filter(dp=>{const ny=dp.y+dp.v;g.lineWidth=dp.w;g.beginPath();g.moveTo(dp.x,dp.y);g.lineTo(dp.x,ny);g.stroke();dp.y=ny;dp.left-=dp.v;dp.v*=.97;dp.w*=.995;
       if(dp.left<=0||dp.v<.3*s){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(dp.x,dp.y,dp.w*.9,0,7);g.fill();return false}return true});dirty=true}
   if(down&&tool==='skafa'&&++tick%20===0)check();
+  spd*=.9;if(!auto&&tool&&lastE&&cur.style.display==='block')showCur();
   if(dirty&&W){dirty=false;draw()}
   requestAnimationFrame(loop);
 }
