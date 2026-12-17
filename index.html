@@ -644,12 +644,12 @@ function apply(a,b,e){
   if(tool==='sprauta'){spray(a,b);lastT=e.timeStamp;dirty=true;return}
   if(done)return;
   if(tool==='leysir'){brush(a,b);
-    if(!knobOff&&!auto&&e.timeStamp-knobT>6000){if(!knobT)strikes++;knobT=e.timeStamp;say(['Bíddu nú við! Ætlarðu að mála húninn með uppleysi? Hann á að fara af fyrst.','Húnninn er enn á hurðinni. Fagmaður tekur hann alltaf af áður en byrjað er.','Uppleysir á húninn? Nú verður hann ónýtur.'][Math.random()*3|0]);used=true}
+    if(!knobOff&&!auto&&(!knobT||e.timeStamp-knobT>6000)){if(!knobT)strikes++;knobT=e.timeStamp||1;say(['Bíddu nú við! Ætlarðu að mála húninn með uppleysi? Hann á að fara af fyrst.','Húnninn er enn á hurðinni. Fagmaður tekur hann alltaf af áður en byrjað er.','Uppleysir á húninn? Nú verður hann ónýtur.'][Math.random()*3|0]);used=true}
     if(!used){used=true;say('Sjáðu, málningin er farin að krumpast. Penslaðu vel og náðu svo í sköfuna.')}}
   else{
     const bb=cv.getBoundingClientRect(),dist=Math.hypot(b[0]-a[0],b[1]-a[1])*bb.width/W,dt=Math.max(8,e.timeStamp-lastT),v=dist/dt;
     if(bladeBroken){if(e.timeStamp-fastT>3000){fastT=e.timeStamp;say('Blaðið er brotið. Settu nýtt blað í sköfuna.')}lastT=e.timeStamp;return}
-    rough=rough*.97+Math.max(0,v-1.4);if(rough>6&&!auto){breakBlade();lastT=e.timeStamp;return}
+    rough=rough*.985+(v>1?v-.8:0);if(rough>5&&!auto){breakBlade();lastT=e.timeStamp;return}
     let eff=1;if(v>1.1){eff=.3;if(e.timeStamp-fastT>4000){fastT=e.timeStamp;strikes++;say(['Rólegur! Vönduð vinna tekur tíma. Dragðu sköfuna hægar.','Of hratt! Skafan bítur betur ef þú ferð rólega.','Hægar og jafnt, þannig skilar maður góðu verki.'][Math.random()*3|0])}}
     scrape(a,b,eff)}
   lastT=e.timeStamp;dirty=true;
