@@ -260,6 +260,22 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 .meg-end .meg-skra small{text-align:center}
 .meg-end .meg-skra div[hidden]{display:none}
 .meg-end #meg-end-q{font-size:clamp(18px,2.2vw,21px)}
+/* hurðarhúnn og sköfublað */
+.meg-knob{position:absolute;left:69%;top:48%;width:29.4%;aspect-ratio:200/120;padding:0;border:0;background:none;cursor:pointer;z-index:1;filter:drop-shadow(2px 5px 4px rgba(0,0,0,.45));transition:transform .7s cubic-bezier(.5,0,.9,.5) .45s,opacity .35s ease .8s}
+.meg-knob[hidden]{display:none}
+.meg-knob svg{display:block;width:100%;height:100%;overflow:visible}
+.meg-knob .kl{transform-box:view-box;transform-origin:160px 60px;transition:transform .4s ease}
+.meg-knob:hover .kl{transform:rotate(-6deg)}
+.meg-knob.off{transform:translateY(260%) rotate(25deg);opacity:0;pointer-events:none}
+.meg-knob.off .kl{transform:rotate(-55deg)}
+.meg-knob:focus-visible{outline:3px solid #ef7bac;outline-offset:2px;border-radius:8px}
+.meg:not(.on) .meg-knob{display:none}
+.meg-pic{overflow:visible}
+.meg-cur .brot{display:none}
+.meg.brotid .meg-cur .brot{display:inline}
+.meg.brotid .meg-cur .blad{display:none}
+.meg-tools .meg-blad{background:#ef7bac;border-color:#1a1715;animation:megn .5s ease 3}
+.meg-tools .meg-blad[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -311,7 +327,7 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
       <div><div class="meg" data-paintgame>
         <div class="meg-pic"><canvas aria-hidden="true"></canvas><div class="meg-cur"></div></div>
         <div class="meg-tools" role="toolbar" aria-label="Verkfæri í leiknum">
-          <button type="button" data-tool="leysir" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v7l-3 2h-6z" fill="currentColor" opacity=".25"/><path d="M14 3h6v7l-3 2h-6zM11 12l-6 6a2.2 2.2 0 0 0 3 3l6-6"/><path d="M7 21c-2 1-4 0-4-2" /></svg>Pensill með leysi</button>
+          <button type="button" data-tool="leysir" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h6v7l-3 2h-6z" fill="currentColor" opacity=".25"/><path d="M14 3h6v7l-3 2h-6zM11 12l-6 6a2.2 2.2 0 0 0 3 3l6-6"/><path d="M7 21c-2 1-4 0-4-2" /></svg>Uppleysir</button>
           <button type="button" data-tool="skafa" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2 4H5z" fill="currentColor" opacity=".25"/><path d="M3 15h18l-2 4H5zM9 15V5a3 3 0 0 1 6 0v10"/></svg>Skafa</button>
           <button type="button" data-tool="aftur" class="meg-re">Mála aftur</button>
         </div>
@@ -425,8 +441,9 @@ const gc=(p,t)=>{try{const g=window.goatcounter;if(g&&g.count)g.count({path:'lei
 const SPR={
 leysir:{vw:120,vh:360,svg:'<svg viewBox="0 0 120 360" preserveAspectRatio="none"><defs><linearGradient id="mpb" y1="0" y2="1"><stop offset="0" stop-color="#a8977a"/><stop offset=".18" stop-color="#d9caa8"/><stop offset=".6" stop-color="#f1e7cf"/><stop offset="1" stop-color="#e6d6b4"/></linearGradient><linearGradient id="mpf" x1="0" x2="1"><stop offset="0" stop-color="#7d838a"/><stop offset=".3" stop-color="#f7f9fa"/><stop offset=".55" stop-color="#c4cacf"/><stop offset=".8" stop-color="#eef1f3"/><stop offset="1" stop-color="#6f757c"/></linearGradient><linearGradient id="mph" x1="0" x2="1"><stop offset="0" stop-color="#050506"/><stop offset=".35" stop-color="#3c3c42"/><stop offset=".5" stop-color="#16161a"/><stop offset="1" stop-color="#030304"/></linearGradient></defs><path d="M3 8q57-14 114 0l1 114H2z" fill="url(#mpb)"/><path d="M10 6v116M19 4v118M28 3v119M37 2v120M46 1v121M55 1v121M64 1v121M73 1v121M82 2v120M91 3v119M100 4v118M109 6v116" stroke="#b3a27f" stroke-width="1.4" opacity=".55"/><path d="M15 10v112M33 8v114M51 7v115M69 7v115M87 8v114M105 10v112" stroke="#fff" stroke-width="1" opacity=".35"/><path d="M3 8q57-14 114 0v16q-57-10-114 0z" fill="rgba(90,74,52,.5)"/><rect x="0" y="120" width="120" height="66" rx="3" fill="url(#mpf)"/><path d="M0 138h120M0 166h120" stroke="#8b9198" stroke-width="3"/><path d="M0 140h120M0 168h120" stroke="#fff" stroke-width="1.2" opacity=".7"/><path d="M4 186h112c-6 24-30 34-34 56v96a22 22 0 0 1-44 0v-96c-4-22-28-32-34-56z" fill="url(#mph)"/><path d="M52 250v80" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round"/><ellipse cx="60" cy="318" rx="9" ry="13" fill="#d9d2c4" stroke="#000" stroke-width="2"/></svg>'},
 sprauta:{vw:140,vh:300,svg:'<svg viewBox="0 0 140 300" preserveAspectRatio="none"><defs><linearGradient id="mgb" x1="0" x2="1"><stop offset="0" stop-color="#173f6b"/><stop offset=".3" stop-color="#4f8fd6"/><stop offset=".55" stop-color="#2d6bb0"/><stop offset="1" stop-color="#123459"/></linearGradient><linearGradient id="mgk" x1="0" x2="1"><stop offset="0" stop-color="#050506"/><stop offset=".4" stop-color="#3a3a40"/><stop offset=".6" stop-color="#18181b"/><stop offset="1" stop-color="#030304"/></linearGradient><linearGradient id="mgm" x1="0" x2="1"><stop offset="0" stop-color="#6f757b"/><stop offset=".4" stop-color="#e3e6e9"/><stop offset="1" stop-color="#5d6369"/></linearGradient><radialGradient id="mgc" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".6" stop-color="#b9c0c7"/><stop offset="1" stop-color="#7c848c"/></radialGradient></defs><rect x="46" y="0" width="48" height="13" rx="4" fill="#111"/><path d="M58 6h24" stroke="#ff7a1a" stroke-width="3" stroke-linecap="round"/><rect x="58" y="12" width="24" height="30" fill="url(#mgm)"/><rect x="22" y="40" width="96" height="112" rx="18" fill="url(#mgb)" stroke="#0e2a48" stroke-width="2"/><circle cx="70" cy="92" r="31" fill="url(#mgc)" stroke="#4a5158" stroke-width="2"/><circle cx="70" cy="92" r="20" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M30 56q10-10 24-12" stroke="#fff" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/><path d="M50 150h40l-3 94H53z" fill="url(#mgk)"/><path d="M58 160v76" stroke="#fff" stroke-width="2.5" opacity=".15" stroke-linecap="round"/><rect x="26" y="240" width="88" height="58" rx="8" fill="url(#mgk)" stroke="#000" stroke-width="2"/><rect x="26" y="252" width="88" height="9" fill="#ff7a1a"/><path d="M40 280h60" stroke="#fff" stroke-width="2" opacity=".2"/></svg>'},
-skafa:{vw:120,vh:470,svg:'<svg viewBox="0 0 120 470" preserveAspectRatio="none"><defs><linearGradient id="mss" x1="0" x2="1"><stop offset="0" stop-color="#6f757b"/><stop offset=".35" stop-color="#c9cdd1"/><stop offset=".6" stop-color="#a3a8ad"/><stop offset="1" stop-color="#62686e"/></linearGradient><radialGradient id="msk" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#6a6a70"/><stop offset=".3" stop-color="#26262a"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="mso" x1="0" x2="1"><stop offset="0" stop-color="#c2410c"/><stop offset=".4" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9530f"/></linearGradient><linearGradient id="msb" x1="0" x2="1"><stop offset="0" stop-color="#2b2b30"/><stop offset=".5" stop-color="#1a1a1d"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient></defs><rect x="0" y="0" width="120" height="11" rx="1.5" fill="#3a3e43"/><path d="M0 1.5h120" stroke="#a7afb6" stroke-width="2"/><path d="M3 11h114l-30 52H33z" fill="url(#mss)" stroke="#555b61" stroke-width="1.5"/><circle cx="60" cy="30" r="5.5" fill="#8c9297" stroke="#454a4f" stroke-width="2"/><path d="M42 62h36l-4 98H46z" fill="url(#mss)"/><ellipse cx="60" cy="122" rx="26" ry="12" fill="#0b0b0c"/><circle cx="60" cy="96" r="36" fill="url(#msk)"/><ellipse cx="48" cy="82" rx="10" ry="6" fill="#fff" opacity=".12"/><rect x="44" y="158" width="32" height="26" fill="url(#mss)"/><rect x="42" y="184" width="36" height="18" fill="url(#mso)"/><path d="M42 202h36l3 236a21 21 0 0 1-42 0z" fill="url(#msb)"/><path d="M42 222h16l-2 214c0 10 2 16 4 20-12-2-20-10-20-20z" fill="url(#mso)"/><circle cx="60" cy="432" r="7" fill="#ff7a1a" stroke="#000" stroke-width="2"/><circle cx="60" cy="432" r="3.5" fill="#7a2a06"/></svg>'}};
+skafa:{vw:120,vh:470,svg:'<svg viewBox="0 0 120 470" preserveAspectRatio="none"><defs><linearGradient id="mss" x1="0" x2="1"><stop offset="0" stop-color="#6f757b"/><stop offset=".35" stop-color="#c9cdd1"/><stop offset=".6" stop-color="#a3a8ad"/><stop offset="1" stop-color="#62686e"/></linearGradient><radialGradient id="msk" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#6a6a70"/><stop offset=".3" stop-color="#26262a"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="mso" x1="0" x2="1"><stop offset="0" stop-color="#c2410c"/><stop offset=".4" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9530f"/></linearGradient><linearGradient id="msb" x1="0" x2="1"><stop offset="0" stop-color="#2b2b30"/><stop offset=".5" stop-color="#1a1a1d"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient></defs><g class="blad"><rect x="0" y="0" width="120" height="11" rx="1.5" fill="#3a3e43"/><path d="M0 1.5h120" stroke="#a7afb6" stroke-width="2"/></g><g class="brot"><path d="M24 11L30 3l7 5 6-7 9 6 6-4 7 6 8-5 5 7h12v2H24z" fill="#9aa1a7" stroke="#4a4f55" stroke-width="1.4"/></g><path d="M3 11h114l-30 52H33z" fill="url(#mss)" stroke="#555b61" stroke-width="1.5"/><circle cx="60" cy="30" r="5.5" fill="#8c9297" stroke="#454a4f" stroke-width="2"/><path d="M42 62h36l-4 98H46z" fill="url(#mss)"/><ellipse cx="60" cy="122" rx="26" ry="12" fill="#0b0b0c"/><circle cx="60" cy="96" r="36" fill="url(#msk)"/><ellipse cx="48" cy="82" rx="10" ry="6" fill="#fff" opacity=".12"/><rect x="44" y="158" width="32" height="26" fill="url(#mss)"/><rect x="42" y="184" width="36" height="18" fill="url(#mso)"/><path d="M42 202h36l3 236a21 21 0 0 1-42 0z" fill="url(#msb)"/><path d="M42 222h16l-2 214c0 10 2 16 4 20-12-2-20-10-20-20z" fill="url(#mso)"/><circle cx="60" cy="432" r="7" fill="#ff7a1a" stroke="#000" stroke-width="2"/><circle cx="60" cy="432" r="3.5" fill="#7a2a06"/></svg>'}};
 let W=0,H=0,s=1,paint,mud,solv,scr,tmp,comp,small,hc,bare,stain,tinted,stainCol=null,phase='strip';
+let knobOff=false,knobT=0,bladeBroken=false,rough=0,offerTxt='',forceOffer=false;
 let tool=null,down=false,last=null,lastT=0,ang=Math.PI/2,dirty=true,done=false,used=false,hard=0,drips=[],tick=0,lastE=null,bristles=[],stage=0,fastT=0;
 const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 const g2=c=>c.getContext('2d');
@@ -545,7 +562,7 @@ function draw(){
   ctx.clearRect(0,0,W,H);ctx.drawImage(bare,0,0);
   if(stainCol){const u=g2(small2());u.globalCompositeOperation='source-over';u.clearRect(0,0,W,H);u.drawImage(tinted,0,0);u.globalCompositeOperation='destination-in';u.drawImage(stain,0,0);u.globalCompositeOperation='source-over';ctx.drawImage(st2,0,0)}
   ctx.globalAlpha=.35;ctx.drawImage(tmp,2*s,3*s);ctx.globalAlpha=.18;ctx.drawImage(tmp,4*s,6*s);ctx.globalAlpha=1;
-  ctx.drawImage(comp,0,0);
+  ctx.drawImage(comp,0,0);drawHole();
   if(down&&tool==='sprauta'&&last&&stainCol){const R=PW()*.62,gr=ctx.createRadialGradient(last[0],last[1],0,last[0],last[1],R),c=hex(stainCol.hex);
     gr.addColorStop(0,`rgba(${c},.32)`);gr.addColorStop(.6,`rgba(${c},.12)`);gr.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(last[0],last[1],R,0,7);ctx.fill();dirty=true}
 }
@@ -610,7 +627,7 @@ function scrape(a,b,eff){
   const g=g2(scr);g.globalAlpha=.7*eff;g.drawImage(tmp,0,0);g.globalAlpha=1;
   const p=g2(solv).getImageData(Math.max(0,Math.min(W-1,b[0]|0)),Math.max(0,Math.min(H-1,b[1]|0)),1,1).data[3];
   hard=p<30?hard+1:0;
-  if(hard===25&&!auto){strikes++;say(used?'Hér er málningin enn hörð. Berðu meiri leysi á og leyfðu honum að vinna.':'Málningin er hörð. Byrjaðu á penslinum með leysinum.')}
+  if(hard===25&&!auto){strikes++;if(used)say('Hér er málningin enn hörð. Berðu meiri uppleysi á og leyfðu honum að vinna.');else if(!offered){offerTxt='Þetta mun aldrei ganga. Viltu ekki bara fá fagmann?';forceOffer=true;say('Þetta mun aldrei ganga.')}else say('Þetta mun aldrei ganga. Málningin er hörð, hún þarf uppleysi fyrst.')}
 }
 function progress(){
   const c=document.createElement('canvas');c.width=30;c.height=36;const g=g2(c);
@@ -627,9 +644,12 @@ function apply(a,b,e){
   if(tool==='sprauta'){spray(a,b);lastT=e.timeStamp;dirty=true;return}
   if(done)return;
   if(tool==='leysir'){brush(a,b);
-    if(!used){used=true;btn.skafa.disabled=false;say('Sjáðu, málningin er farin að krumpast. Penslaðu vel og náðu svo í sköfuna.')}}
+    if(!knobOff&&!auto&&e.timeStamp-knobT>6000){if(!knobT)strikes++;knobT=e.timeStamp;say(['Bíddu nú við! Ætlarðu að mála húninn með uppleysi? Hann á að fara af fyrst.','Húnninn er enn á hurðinni. Fagmaður tekur hann alltaf af áður en byrjað er.','Uppleysir á húninn? Nú verður hann ónýtur.'][Math.random()*3|0]);used=true}
+    if(!used){used=true;say('Sjáðu, málningin er farin að krumpast. Penslaðu vel og náðu svo í sköfuna.')}}
   else{
     const bb=cv.getBoundingClientRect(),dist=Math.hypot(b[0]-a[0],b[1]-a[1])*bb.width/W,dt=Math.max(8,e.timeStamp-lastT),v=dist/dt;
+    if(bladeBroken){if(e.timeStamp-fastT>3000){fastT=e.timeStamp;say('Blaðið er brotið. Settu nýtt blað í sköfuna.')}lastT=e.timeStamp;return}
+    rough=rough*.97+Math.max(0,v-1.4);if(rough>6&&!auto){breakBlade();lastT=e.timeStamp;return}
     let eff=1;if(v>1.1){eff=.3;if(e.timeStamp-fastT>4000){fastT=e.timeStamp;strikes++;say(['Rólegur! Vönduð vinna tekur tíma. Dragðu sköfuna hægar.','Of hratt! Skafan bítur betur ef þú ferð rólega.','Hægar og jafnt, þannig skilar maður góðu verki.'][Math.random()*3|0])}}
     scrape(a,b,eff)}
   lastT=e.timeStamp;dirty=true;
@@ -662,7 +682,7 @@ function place(x,y){
 cv.addEventListener('pointerdown',e=>{
   if((done&&phase!=='baes')||auto||!pro.hidden)return;
   if(!tool&&phase==='baes'){say('Veldu fyrst lit hér fyrir neðan.');return}
-  if(!tool){say('Veldu fyrst pensilinn með leysinum hér fyrir neðan.');btn.leysir.classList.remove('nudge');void btn.leysir.offsetWidth;btn.leysir.classList.add('nudge');return}
+  if(!tool){say('Veldu fyrst verkfæri hér fyrir neðan.');btn.leysir.classList.remove('nudge');void btn.leysir.offsetWidth;btn.leysir.classList.add('nudge');return}
   if(!playStart){playStart=performance.now();gc('byrjar','Leikur byrjaður')}
   e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}getSelection()?.removeAllRanges();document.documentElement.classList.add('meg-drag');lastF=fpos(e);last=pos(e);lastT=e.timeStamp;
   trail=[lastF];
@@ -699,7 +719,7 @@ const proBtn=pro.querySelector('.ja'),proNo=pro.querySelector('.nei'),proQ=pro.q
 // 1: fyrsta boð, 2: hafnað og beðið í 7 sekúndur, 3: seinna boð, 4: hafnað aftur
 let declinedAt=0;
 const ASK=[,['Viltu ekki bara fá fagmann?','Já takk','Nei, ég held áfram'],,['Ertu alveg viss um að þú viljir ekki hjálp?','Fá fagmann','Ég held áfram']];
-function offer(){offered=offered?3:1;const a=ASK[offered];proQ.textContent=a[0];proBtn.textContent=a[1];proNo.textContent=a[2];cur.style.display='none';pro.hidden=false;try{proBtn.focus({preventScroll:true})}catch(_){}}
+function offer(){forceOffer=false;offered=offered?3:1;const a=ASK[offered];proQ.textContent=offered===1&&offerTxt?offerTxt:a[0];offerTxt='';proBtn.textContent=a[1];proNo.textContent=a[2];cur.style.display='none';pro.hidden=false;try{proBtn.focus({preventScroll:true})}catch(_){}}
 proNo.addEventListener('click',()=>{pro.hidden=true;gc(offered===1?'neitar-1':'neitar-2',offered===1?'Neitaði fagmanni (fyrra skipti)':'Neitaði fagmanni (seinna skipti)');if(offered===1){offered=2;declinedAt=performance.now();say('Gott og vel, haltu áfram. Rólega og jafnt.')}else{offered=4;say('Þú ert harðjaxl. Kláraðu þetta þá!')}});
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 function plan(){
@@ -712,10 +732,13 @@ proBtn.addEventListener('click',()=>{
   for(const k of['leysir','skafa','aftur']){btn[k].disabled=true;btn[k].setAttribute('aria-pressed','false')}
   gc('fagmadur','Þáði fagmanninn');const q=plan();auto={q,i:0,ph:'move',t0:performance.now(),from:last||[W/2,H*.4],p:null};
   if(!used){used=true}
-  say('Fagmaðurinn tekur við. Fyrst leysir, jafnt og skipulega yfir allan flötinn.');
+  if(bladeBroken)fixBlade(true);
+  if(!knobOff){removeKnob(true);auto.wait=performance.now()+1300;say('Fagmaðurinn tekur við. Fyrst fer húnninn af, svo uppleysir jafnt yfir allan flötinn.')}
+  else say('Fagmaðurinn tekur við. Fyrst uppleysir, jafnt og skipulega yfir allan flötinn.');
 });
 function autoStep(now){
   const A=auto,sg=A.q[A.i];
+  if(A.wait){if(now<A.wait)return;A.wait=0;A.t0=now}
   if(!sg){finish('Svona gerir fagmaður þetta, rólega og skipulega. Nú er hurðin hrein og ber. Veldu bæsulit og sprautaðu hana sjálf(ur).','fagmadur');return}
   if(tool!==sg.tool){tool=sg.tool;if(tool==='skafa')say('Svo skafan. Ein jöfn umferð í einu, aldrei að flýta sér.')}
   if(A.ph==='move'){
@@ -735,14 +758,14 @@ function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)
 function pick(t){
   if(auto)return;
   if(t==='aftur'){playStart=0;pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
-    root.classList.remove('baes','armed');phase='strip';baesUI.hidden=true;stainCol=null;g2(stain).clearRect(0,0,W,H);btn.sprauta.disabled=true;sw.forEach(b=>b.setAttribute('aria-pressed','false'));btn.leysir.disabled=false;btn.skafa.disabled=true;bar.style.width='0';
+    root.classList.remove('baes','armed');phase='strip';baesUI.hidden=true;stainCol=null;g2(stain).clearRect(0,0,W,H);btn.sprauta.disabled=true;sw.forEach(b=>b.setAttribute('aria-pressed','false'));btn.leysir.disabled=false;btn.skafa.disabled=false;knobOff=false;knobT=0;knob.className='meg-knob';knob.hidden=false;fixBlade(true);rough=0;forceOffer=false;offerTxt='';bar.style.width='0';
     for(const k of['leysir','skafa','sprauta'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
   tool=tool===t?null:t;root.classList.toggle('armed',!!tool);ang=Math.PI/2;
   for(const k of['leysir','skafa','sprauta'])btn[k].setAttribute('aria-pressed',String(tool===k));
   if(tool==='skafa')say('Dragðu sköfuna rólega að þér þar sem málningin hefur krumpast.');
   else if(tool==='sprauta')say('Sprautaðu jafnt yfir alla hurðina, eina umferð í einu.');
-  else if(tool==='leysir'&&!used)say('Penslaðu leysinum vel yfir, helst nokkrar umferðir.');
+  else if(tool==='leysir'&&!used)say('Berðu uppleysinn vel á, helst nokkrar umferðir.');
 }
 // ---- stigatafla ----
 const fmt=x=>{x=Math.round(x*10)/10;const m=Math.floor(x/60),r=x-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1).replace('.',',')};
@@ -793,6 +816,30 @@ skra.addEventListener('submit',async e=>{
     await loadBoard();board.open=true;
   }catch(_){skraS.textContent='Það tókst ekki að skrá tímann. Reyndu aftur.';nafnIn.disabled=skraBtn.disabled=false}
 });
+// ---- hurðarhúnn: á að fara af fyrst, en enginn segir það ----
+const KX=.925,KY=.52;
+const knob=document.createElement('button');knob.type='button';knob.className='meg-knob';knob.setAttribute('aria-label','Hurðarhúnn');
+knob.innerHTML='<svg viewBox="0 0 200 120" aria-hidden="true"><defs><radialGradient id="mkr" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6d6"/><stop offset=".35" stop-color="#d9b45a"/><stop offset=".8" stop-color="#8a6a24"/><stop offset="1" stop-color="#5a4210"/></radialGradient><linearGradient id="mkl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".3" stop-color="#e2bf66"/><stop offset=".7" stop-color="#9c7a2c"/><stop offset="1" stop-color="#6b5016"/></linearGradient></defs>'
+ +'<g class="kr"><circle cx="160" cy="60" r="34" fill="url(#mkr)" stroke="#4a360c" stroke-width="2"/><circle cx="160" cy="60" r="26" fill="none" stroke="#fff2c4" stroke-width="1.5" opacity=".6"/><circle cx="160" cy="31" r="3.5" fill="#6b5016"/><circle cx="160" cy="89" r="3.5" fill="#6b5016"/></g>'
+ +'<g class="kl"><circle cx="160" cy="60" r="17" fill="url(#mkr)" stroke="#4a360c" stroke-width="1.5"/><path d="M160 49H40q-26 0-26 11t26 11h120z" fill="url(#mkl)" stroke="#4a360c" stroke-width="2"/><path d="M150 53H42q-18 0-20 5" stroke="#fff" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/></g></svg>';
+pic.appendChild(knob);
+function removeKnob(quiet){
+  if(knobOff)return;knobOff=true;knob.classList.add('off');gc('hunn-af','Tók húninn af');
+  setTimeout(()=>{if(knobOff){knob.hidden=true;dirty=true}},1100);setTimeout(()=>{dirty=true},500);
+  if(!quiet)say(used?'Betra seint en aldrei. Húnninn er farinn af.':'Vel gert! Fagmaður tekur alltaf húninn af fyrst. Nú kemst uppleysirinn alls staðar að.')}
+knob.addEventListener('click',()=>{if(auto||done)return;removeKnob()});
+function drawHole(){
+  if(!knobOff||!W)return;const x=KX*W,y=KY*H,r=.034*W,g=ctx.createRadialGradient(x-r*.2,y-r*.25,r*.1,x,y,r);
+  g.addColorStop(0,'#000');g.addColorStop(.75,'#16110c');g.addColorStop(1,'#3a2e22');
+  ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(x+r*.08,y+r*.1,r*1.12,0,7);ctx.fill();
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+// ---- brotið sköfublað ----
+const bladBtn=document.createElement('button');bladBtn.type='button';bladBtn.className='meg-blad';bladBtn.hidden=true;bladBtn.textContent='Setja nýtt blað í';
+root.querySelector('.meg-tools').appendChild(bladBtn);
+function breakBlade(){bladeBroken=true;rough=0;strikes++;root.classList.add('brotid');bladBtn.hidden=false;gc('blad-brotnar','Sköfublaðið brotnaði');
+  say('Krakk! Blaðið brotnaði, þú fórst allt of harkalega. Settu nýtt blað í sköfuna.')}
+function fixBlade(quiet){bladeBroken=false;rough=0;root.classList.remove('brotid');bladBtn.hidden=true;if(!quiet)say('Nýtt blað komið í. Rólega núna, láttu uppleysinn vinna.')}
+bladBtn.addEventListener('click',()=>fixBlade());
 const INTRO='Þessi gamla hurð hefur verið máluð allt of oft án þess að vera pússuð. Leystu málninguna upp og skafðu hana af.';
 const LITIR=[{n:'Ljós eik',hex:'#e0b77c',k:.8},{n:'Tekk',hex:'#c27a3e'},{n:'Hnota',hex:'#8a5a34',k:1.15},{n:'Mahóní',hex:'#9b3f26',k:1.1},{n:'Grátt',hex:'#a5a29a',k:.9},{n:'Bleikt',hex:'#ef7bac',k:.7}];
 const baesUI=document.createElement('div');baesUI.className='meg-baes';baesUI.hidden=true;
@@ -807,7 +854,7 @@ Object.entries(btn).forEach(([k,b])=>b.addEventListener('click',()=>pick(k)));
 function loop(){
   const now=performance.now();
   if(auto)autoStep(now);
-  else if(!done&&!down&&pro.hidden&&((!offered&&playStart&&(now-playStart>25000||strikes>=3))||(offered===2&&now-declinedAt>7000)))offer();
+  else if(!done&&!down&&pro.hidden&&((!offered&&(forceOffer||playStart&&(now-playStart>25000||strikes>=3)))||(offered===2&&now-declinedAt>7000)))offer();
   if(drips.length){const g=g2(solv);g.strokeStyle='rgba(0,0,0,.6)';g.lineCap='round';
     drips=drips.filter(dp=>{const ny=dp.y+dp.v;g.lineWidth=dp.w;g.beginPath();g.moveTo(dp.x,dp.y);g.lineTo(dp.x,ny);g.stroke();dp.y=ny;dp.left-=dp.v;dp.v*=.97;dp.w*=.995;
       if(dp.left<=0||dp.v<.3*s){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(dp.x,dp.y,dp.w*.9,0,7);g.fill();return false}return true});dirty=true}
@@ -819,7 +866,7 @@ function loop(){
 }
 let seen=false;const ro=new ResizeObserver(()=>{if(seen)size()});ro.observe(pic);
 const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&!seen){seen=true;io.disconnect();loadBoard();cv.width=8;cv.height=10;ctx.fillStyle='#2f5d7c';ctx.fillRect(0,0,8,10);setTimeout(size,30)}},{rootMargin:'800px 0px'});io.observe(pic);
-ctx.fillStyle='#2f5d7c';ctx.fillRect(0,0,cv.width,cv.height);root.classList.add('on');btn.skafa.disabled=true;say(INTRO);
+ctx.fillStyle='#2f5d7c';ctx.fillRect(0,0,cv.width,cv.height);root.classList.add('on');say(INTRO);
 requestAnimationFrame(loop);
 }
 })();
