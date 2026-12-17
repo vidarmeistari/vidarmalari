@@ -250,6 +250,16 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 .meg-baes [data-tool=sprauta] svg{width:22px;height:22px}
 .meg-baes [data-tool=sprauta][aria-pressed=true]{background:#1a1715;color:#fbf8f4}
 .meg-baes [data-tool=sprauta]:disabled{opacity:.4;cursor:default}
+/* lokagluggi á hurðinni */
+.meg-end > div{width:100%;max-width:280px}
+.meg-end .meg-skra{margin:0 0 4px;padding:0;border:0;background:none;text-align:left}
+.meg-end .meg-skra p{margin:0 0 10px;font-weight:400;font-size:15px;line-height:1.4}
+.meg-end .meg-skra div{display:flex;flex-direction:column;gap:8px;padding:0;background:none;box-shadow:none;border-radius:0;max-width:none}
+.meg-end .meg-skra input{flex:none;width:100%}
+.meg-end .meg-skra button{width:100%}
+.meg-end .meg-skra small{text-align:center}
+.meg-end .meg-skra div[hidden]{display:none}
+.meg-end #meg-end-q{font-size:clamp(18px,2.2vw,21px)}
 </style>
 </head>
 <body>
@@ -558,14 +568,16 @@ function spray(a,b){
 function stainProgress(){
   const c=document.createElement('canvas');c.width=30;c.height=36;const g=g2(c);
   g.drawImage(stain,W*.04,H*.03,W*.92,H*.94,0,0,30,36);
-  const dd=g.getImageData(0,0,30,36).data;let n=0;for(let i=3;i<dd.length;i+=4)if(dd[i]>110)n++;
+  const dd=g.getImageData(0,0,30,36).data;let n=0;for(let i=3;i<dd.length;i+=4)if(dd[i]>140)n++;
   return n/(dd.length/4)}
 function checkStain(){
-  if(phase!=='baes')return;const p=stainProgress()/.96;bar.style.width=Math.min(100,Math.round(p*100))+'%';
+  if(phase!=='baes')return;const p=stainProgress()/.985;bar.style.width=Math.min(100,Math.round(p*100))+'%';
   if(p>=.995){phase='lokid';tool=null;root.classList.remove('armed');btn.sprauta.disabled=true;btn.sprauta.setAttribute('aria-pressed','false');cur.style.display='none';bar.style.width='100%';
     g2(stain).fillStyle='#000';g2(stain).fillRect(0,0,W,H);dirty=true;
-    gc('baesad','Bæsaði hurðina ('+stainCol.n+')');
-    say('Glæsilegt! Hurðin er eins og ný, bæsuð í litnum '+stainCol.n.toLowerCase()+'. Svona viljum við skila verki. Þú getur prófað hina litina hér fyrir neðan.')}
+    gc('baesad','Bæsaði hurðina ('+stainCol.n+')');const secs=elapsed(),ln=stainCol.n.toLowerCase();
+    say('Hurðin er bæsuð í litnum '+ln+'. Þú getur prófað hina litina hér fyrir neðan.');
+    endQ.textContent=howDone==='fagmadur'?'Flott samvinna! Fagmaðurinn skóf og þú bæsaðir í litnum '+ln+'. Hurðin er eins og ný.':'Glæsilegt! Hurðin er eins og ný, bæsuð í litnum '+ln+'. Svona viljum við skila verki.';
+    skra.hidden=true;end.hidden=false;result(howDone,secs);try{(skra.hidden?endClose:nafnIn).focus({preventScroll:true})}catch(_){}}
 }
 // stöðugt verkfæri: stefnan er mæld yfir smá vegalengd svo titringur til hliðar jafnast út, en snúningur er fljótur
 let trail=[];
@@ -663,15 +675,17 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.a
 cv.addEventListener('pointerleave',()=>{if(!down)cur.style.display='none'});
 const TIPS=[[.25,'Góð byrjun. Haltu sköfunni jafnt og taktu eitt lag í einu.'],[.5,'Hálfnað! Vandvirkni borgar sig, ekki skilja eftir rendur.'],[.75,'Þetta er að koma. Farðu vel yfir hornin og brúnirnar.'],[.9,'Næstum búið. Smá eftir, ekki hætta núna.']];
 function check(){
-  if(done)return;const p=progress()/.9;bar.style.width=Math.min(100,Math.round(p*100))+'%';
+  if(done)return;const p=progress()/.96;bar.style.width=Math.min(100,Math.round(p*100))+'%';
   while(stage<TIPS.length&&p>=TIPS[stage][0]){say(TIPS[stage][1]);stage++}
   if(p>=.995)finish('Vel gert! Hurðin er hrein og ber, eins og ný. Veldu nú bæsulit hér fyrir neðan og sprautaðu hurðina.',offered===4?'hardjaxl':'sjalfur');
 }
 function finish(t,how){
-  const secs=playStart?(performance.now()-playStart)/1000:0;done=true;auto=null;tool=null;root.classList.remove('armed','auto');g2(scr).fillStyle='#000';g2(scr).fillRect(0,0,W,H);drips=[];dirty=true;phase='baes';root.classList.add('baes');baesUI.hidden=false;cur.style.display='none';bar.style.width='100%';
+  howDone=how;pausedAt=performance.now();done=true;auto=null;tool=null;root.classList.remove('armed','auto');g2(scr).fillStyle='#000';g2(scr).fillRect(0,0,W,H);drips=[];dirty=true;phase='baes';root.classList.add('baes');baesUI.hidden=false;cur.style.display='none';bar.style.width='100%';
   for(const k of['leysir','skafa']){btn[k].setAttribute('aria-pressed','false');btn[k].disabled=true}
-  btn.aftur.disabled=false;say(t);result(how,secs);
+  btn.aftur.disabled=false;say(t);
 }
+let howDone='',pausedAt=0,pausedTot=0;
+const elapsed=()=>playStart?(performance.now()-playStart-pausedTot-(pausedAt?performance.now()-pausedAt:0))/1000:0;
 // „Viltu ekki bara fá fagmann?“ Eina svarið er já, og þá klárar fagmaðurinn verkið sjálfur
 let playStart=0,strikes=0,offered=0,auto=null;
 const pro=document.createElement('div');pro.className='meg-pro';pro.hidden=true;
@@ -716,7 +730,7 @@ function autoStep(now){
 function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)}
 function pick(t){
   if(auto)return;
-  if(t==='aftur'){playStart=0;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
+  if(t==='aftur'){playStart=0;pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
     root.classList.remove('baes','armed');phase='strip';baesUI.hidden=true;stainCol=null;g2(stain).clearRect(0,0,W,H);btn.sprauta.disabled=true;sw.forEach(b=>b.setAttribute('aria-pressed','false'));btn.leysir.disabled=false;btn.skafa.disabled=true;bar.style.width='0';
     for(const k of['leysir','skafa','sprauta'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
@@ -733,6 +747,10 @@ lb.innerHTML='<form class="meg-skra" hidden><p></p><div><input type="text" maxle
 root.appendChild(lb);
 const skra=lb.querySelector('form'),skraP=skra.querySelector('p'),nafnIn=skra.querySelector('input'),skraBtn=skra.querySelector('button'),skraS=skra.querySelector('small'),board=lb.querySelector('details'),ol=board.querySelector('ol'),tom=board.querySelector('.meg-lb-tom');
 let mine=null,lastSecs=0;
+const end=document.createElement('div');end.className='meg-pro meg-end';end.hidden=true;
+end.innerHTML='<div role="dialog" aria-modal="false" aria-labelledby="meg-end-q"><p id="meg-end-q"></p><button type="button" class="nei">Loka</button></div>';
+pic.appendChild(end);const endQ=end.querySelector('#meg-end-q'),endClose=end.querySelector('.nei');end.firstChild.insertBefore(skra,endClose);
+endClose.addEventListener('click',()=>{end.hidden=true});
 const hdr=extra=>Object.assign({apikey:LB.key},extra||{});
 async function loadBoard(){
   if(!LB.url)return;
@@ -780,7 +798,7 @@ btn.sprauta=baesUI.querySelector('[data-tool=sprauta]');
 const sw=[...baesUI.querySelectorAll('[data-c]')];
 sw.forEach(b=>b.addEventListener('click',()=>{if(auto||phase==='strip')return;const c=LITIR[+b.dataset.c];sw.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tint(c);
   if(phase==='lokid')say('Nú er hurðin bæsuð í litnum '+c.n.toLowerCase()+'. Prófaðu fleiri liti eða byrjaðu upp á nýtt.');
-  if(phase==='baes'){if(btn.sprauta.disabled)bar.style.width='0';btn.sprauta.disabled=false;if(tool!=='sprauta')pick('sprauta')}}));
+  if(phase==='baes'){if(pausedAt){pausedTot+=performance.now()-pausedAt;pausedAt=0}if(btn.sprauta.disabled)bar.style.width='0';btn.sprauta.disabled=false;if(tool!=='sprauta')pick('sprauta')}}));
 Object.entries(btn).forEach(([k,b])=>b.addEventListener('click',()=>pick(k)));
 function loop(){
   const now=performance.now();
