@@ -587,8 +587,12 @@ function steer(a,b){
   for(let i=trail.length-2;i>=0;i--){d+=Math.hypot(trail[i+1][0]-trail[i][0],trail[i+1][1]-trail[i][1]);if(d>=(tool==='skafa'?18:12)*s){back=trail[i];trail=trail.slice(i);break}}
   if(!back)return;
   const dx=b[0]-back[0],dy=b[1]-back[1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if(tool==='skafa'){
+    // skafan er stíf í hendinni: skaftið vísar alltaf niður að þér og snýst bara rólega, innan við 25° til hliðar
+    let t=dy<0?Math.atan2(-dy,-dx):Math.atan2(dy,dx);t=Math.max(Math.PI/2-.42,Math.min(Math.PI/2+.42,t));
+    ang+=(t-ang)*(1-Math.exp(-L/(70*s)));return}
   let dd=Math.atan2(dy,dx)-ang;dd=Math.atan2(Math.sin(dd),Math.cos(dd));
-  ang+=dd*(1-Math.exp(-L/((tool==='skafa'?14:12)*s)));
+  ang+=dd*(1-Math.exp(-L/(12*s)));
 }
 function sweep(g,a,b,B){const nx=-Math.sin(ang)*B/2,ny=Math.cos(ang)*B/2;g.beginPath();g.moveTo(a[0]+nx,a[1]+ny);g.lineTo(a[0]-nx,a[1]-ny);g.lineTo(b[0]-nx,b[1]-ny);g.lineTo(b[0]+nx,b[1]+ny);g.closePath()}
 // þriggja tommu flatur pensill: hár fyrir hár
@@ -637,7 +641,7 @@ function showCur(e){
   const bb=cv.getBoundingClientRect(),o=reach();place(e.clientX-bb.left-o[0],e.clientY-bb.top-o[1]);
 }
 // þrívídd: verkfærið hallar inn að hurðinni (rotateX í fjarvídd), hárin fjær, skaftið nær
-const GRIP={leysir:262,skafa:322,sprauta:118},PK=2.2;
+const GRIP={leysir:262,skafa:250,sprauta:118},PK=2.2;
 let tilt=30,spd=0;
 function geo(){
   const sp=SPR[tool],k=cv.getBoundingClientRect().width/W,th=tilt*Math.PI/180,gy=GRIP[tool];
