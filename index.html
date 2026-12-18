@@ -295,6 +295,11 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 @media(prefers-reduced-motion:reduce){.meg-door{transition-duration:.01s}}
 .meg.opin .meg-toast{top:auto;bottom:4%}
 .meg.opin .meg-toast::after{display:none}
+/* þykkt hurðarinnar (kanturinn sést þegar hún opnast) */
+.meg-door{transform-style:preserve-3d}
+.meg-door canvas{transform:translateZ(.5px)}
+.meg-kantur{position:absolute;top:0;bottom:0;right:0;width:4.5%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.12) 40%,rgba(0,0,0,.3)),repeating-linear-gradient(0deg,rgba(90,60,30,.18) 0 3px,transparent 3px 9px),color-mix(in srgb,var(--kc,#cfa877) 75%,#6b4a2a);border-radius:0 2px 2px 0}
+.meg-door .meg-knob,.meg-door .meg-gat{translate:0 0 2px}
 </style>
 </head>
 <body>
@@ -589,7 +594,7 @@ let st2=null;const small2=()=>{if(!st2||st2.width!==W||st2.height!==H)st2=mk();r
 const BW=()=>W*.19,SW=()=>W*.17,PW=()=>W*.2;
 // bæs: liturinn tekur á sig áferð viðarins
 function tint(c){
-  stainCol=c;tinted=tinted&&tinted.width===W&&tinted.height===H?tinted:mk();
+  stainCol=c;if(typeof door!=='undefined')door.style.setProperty('--kc',c.hex);tinted=tinted&&tinted.width===W&&tinted.height===H?tinted:mk();
   const src=g2(bare).getImageData(0,0,W,H),d=src.data,col=hex(c.hex),k=c.k||1;
   for(let i=0;i<d.length;i+=4){const L=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/215,f=Math.pow(L,1.35*k)*1.08;d[i]=Math.min(255,col[0]*f);d[i+1]=Math.min(255,col[1]*f);d[i+2]=Math.min(255,col[2]*f);d[i+3]=255}
   g2(tinted).putImageData(src,0,0);dirty=true}
@@ -780,7 +785,7 @@ function autoStep(now){
 function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)}
 function pick(t){
   if(auto)return;
-  if(t==='aftur'){playStart=0;skrad=false;knobBack=false;gat.hidden=true;root.classList.remove('opin');pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
+  if(t==='aftur'){playStart=0;door.style.removeProperty('--kc');skrad=false;knobBack=false;gat.hidden=true;root.classList.remove('opin');pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
     root.classList.remove('baes','armed');phase='strip';baesUI.hidden=true;stainCol=null;g2(stain).clearRect(0,0,W,H);btn.sprauta.disabled=true;sw.forEach(b=>b.setAttribute('aria-pressed','false'));btn.leysir.disabled=false;btn.skafa.disabled=false;knobOff=false;knobT=0;knob.className='meg-knob';knob.hidden=false;fixBlade(true);rough=0;forceOffer=false;offerTxt='';bar.style.width='0';
     for(const k of['leysir','skafa','sprauta'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
@@ -854,6 +859,7 @@ knob.addEventListener('click',()=>{if(knobBack){openDoor();return}if(auto||done)
 // ---- leyniverðlaun: eftir skráningu má setja húninn aftur á og opna hurðina ----
 let skrad=false,knobBack=false;
 const door=document.createElement('div');door.className='meg-door';pic.insertBefore(door,cv);door.appendChild(cv);door.appendChild(knob);
+const kantur=document.createElement('div');kantur.className='meg-kantur';door.appendChild(kantur);
 const behind=document.createElement('div');behind.className='meg-bak';behind.setAttribute('aria-hidden','true');pic.insertBefore(behind,door);
 const gat=document.createElement('button');gat.type='button';gat.className='meg-gat';gat.hidden=true;gat.setAttribute('aria-label','Gat fyrir hurðarhún');door.appendChild(gat);
 function armSecret(){if(!skrad||phase!=='lokid'||knobBack)return;if(knobOff)gat.hidden=false;else knobBack=true}
