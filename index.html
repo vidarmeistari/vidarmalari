@@ -283,8 +283,8 @@ dialog button{min-height:44px;min-width:44px;border-radius:10px;border:0;backgro
 /* leynidyr */
 .meg-door{position:absolute;inset:0;border-radius:14px;transform-origin:0 50%;transition:transform 1.8s cubic-bezier(.45,.05,.25,1);z-index:1}
 .meg-bak{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#14110f;box-shadow:inset 0 0 0 6px #3b2f25,inset 0 0 40px rgba(0,0,0,.8)}
-.meg-bak img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.55);transition:filter 1.4s ease .6s}
-.meg.opin .meg-bak img{filter:none}
+.meg-bak img,.meg-bak video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(.55);transition:filter 1.4s ease .6s}
+.meg.opin .meg-bak img,.meg.opin .meg-bak video{filter:none}
 .meg.opin .meg-door{transform:perspective(1600px) rotateY(-84deg);pointer-events:none}
 .meg-gat{position:absolute;left:88%;top:50.4%;width:9%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2;transform:translateY(-50%)}
 .meg-gat[hidden]{display:none}
@@ -785,7 +785,7 @@ function autoStep(now){
 function placeInt(x,y){const k=cv.getBoundingClientRect().width/W;place(x*k,y*k)}
 function pick(t){
   if(auto)return;
-  if(t==='aftur'){playStart=0;door.style.removeProperty('--kc');skrad=false;knobBack=false;gat.hidden=true;root.classList.remove('opin');pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
+  if(t==='aftur'){playStart=0;if(vid){vid.pause();clearTimeout(lokaT);lokaT=0}door.style.removeProperty('--kc');skrad=false;knobBack=false;gat.hidden=true;root.classList.remove('opin');pausedAt=0;pausedTot=0;howDone='';end.hidden=true;skra.hidden=true;strikes=0;offered=0;pro.hidden=true;g2(solv).clearRect(0,0,W,H);g2(scr).clearRect(0,0,W,H);drips=[];done=false;used=false;tool=null;hard=0;stage=0;
     root.classList.remove('baes','armed');phase='strip';baesUI.hidden=true;stainCol=null;g2(stain).clearRect(0,0,W,H);btn.sprauta.disabled=true;sw.forEach(b=>b.setAttribute('aria-pressed','false'));btn.leysir.disabled=false;btn.skafa.disabled=false;knobOff=false;knobT=0;knob.className='meg-knob';knob.hidden=false;fixBlade(true);rough=0;forceOffer=false;offerTxt='';bar.style.width='0';
     for(const k of['leysir','skafa','sprauta'])btn[k].setAttribute('aria-pressed','false');
     say(INTRO);dirty=true;return}
@@ -864,9 +864,15 @@ const behind=document.createElement('div');behind.className='meg-bak';behind.set
 const gat=document.createElement('button');gat.type='button';gat.className='meg-gat';gat.hidden=true;gat.setAttribute('aria-label','Gat fyrir hurðarhún');door.appendChild(gat);
 function armSecret(){if(!skrad||phase!=='lokid'||knobBack)return;if(knobOff)gat.hidden=false;else knobBack=true}
 gat.addEventListener('click',()=>{gat.hidden=true;knobBack=true;knob.hidden=false;void knob.offsetWidth;knob.className='meg-knob aftur';dirty=true;gc('leyni-hunn','Setti húninn aftur á')});
+let vid=null,lokaT=0;
+function lokaDoor(){clearTimeout(lokaT);lokaT=0;if(!root.classList.contains('opin'))return;root.classList.remove('opin');knob.classList.remove('nidur')}
 function openDoor(){
   if(root.classList.contains('opin'))return;
-  if(!behind.firstChild){const im=new Image();im.src='/img/leyni.jpg';im.alt='';behind.appendChild(im)}
+  if(!vid){vid=document.createElement('video');vid.src='/img/leyni.mp4';vid.poster='/img/leyni-plakat.jpg';vid.preload='auto';vid.playsInline=true;vid.setAttribute('playsinline','');vid.setAttribute('aria-hidden','true');
+    vid.addEventListener('timeupdate',()=>{if(lokaT&&vid.duration&&vid.duration-vid.currentTime<=2.05)lokaDoor()});behind.appendChild(vid)}
+  try{vid.currentTime=0}catch(e){}
+  vid.muted=false;const p=vid.play();if(p&&p.catch)p.catch(()=>{vid.muted=true;vid.play().catch(()=>{})});
+  lokaT=setTimeout(lokaDoor,9000);
   knob.classList.add('nidur');setTimeout(()=>{root.classList.add('opin');gc('leyniverdlaun','Opnaði leynidyrnar')},450);
   setTimeout(()=>say('Þú fannst leynidyrnar! Svona er stemningin á bak við tjöldin.'),900)}
 function drawHole(){
