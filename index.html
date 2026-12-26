@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .intro h1{font-size:clamp(38px,14vw,104px);line-height:.95;letter-spacing:-.045em;margin-left:-.04em}
 /* litakortið í þrívídd: undanskilið flata stílnum */
 .fan{--h:max(230px,min(87vw,calc(100svh - 300px),620px));--w:84px;--px:calc(var(--w) / 2 + 22px);--gap3:24px;--th:14px;position:relative;align-self:end;height:calc(var(--h) + 30px);
- transform-style:preserve-3d;transform:perspective(950px) rotateX(var(--rx,36deg)) rotateY(var(--ry,3deg)) rotateZ(var(--rz,0deg));transform-origin:calc(var(--px) + 30%) 80%;transition:transform .7s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+ transform-style:preserve-3d;transform:perspective(var(--pers,950px)) rotateX(var(--rx,36deg)) rotateY(var(--ry,3deg)) rotateZ(var(--rz,0deg));transform-origin:calc(var(--px) + 30%) 80%;transition:transform .7s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .fan.drag{transition-duration:.08s}
 .card{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:var(--px);bottom:24px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);
  --r:8px 8px calc(var(--w) / 2) calc(var(--w) / 2);--d:calc(var(--z) * var(--gap3));--e:color-mix(in srgb,var(--c) 68%,#000);
@@ -70,16 +70,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .pin u:last-child{background:linear-gradient(#0000 44%,#38383d 44% 56%,#0000 56%),radial-gradient(circle at 34% 28%,#fff,#b4b4ba 45%,#6b6b72)}
 .fan.open .card{transform:translateZ(var(--d)) rotate(var(--m)) rotateX(calc(var(--z) * -1.5deg))}
 .fan.pick .card,.fan.pick .card:hover{transform:translateZ(var(--d)) rotate(0deg) rotateX(0deg);transition-duration:.3s;transition-delay:0s}
-.fan .card.lift,.fan.pick .card.lift{transform:translateZ(190px) rotate(0deg) rotateX(0deg)}
+.fan .card.lift,.fan.pick .card.lift{transform:translateZ(calc(var(--gap3) * 6 + 40px)) rotate(0deg) rotateX(0deg)}
 .card:focus-visible{outline:none}
 .card:focus-visible .face{outline:3px solid var(--k);outline-offset:3px}
 @media(hover:hover){.fan.open a.card:hover,.fan.open a.card:focus-visible{transform:translateZ(calc(var(--d) + 10px)) rotate(var(--m)) rotateX(calc(var(--z) * -1.5deg - 3deg)) translateY(-22px);transition-delay:0s;transition-duration:.35s}}
 @media(min-width:901px){
- .stage{grid-template:auto 1fr / minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap)}
+ .stage{grid-template:auto 1fr / minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap)}
  .top{grid-column:1/-1}
- .intro{align-self:end;padding:0 0 32px}
- .intro h1{font-size:min(7.3vw,132px)}
- .fan{--h:min(calc(100svh - 150px),38vw,680px);--w:clamp(96px,10vw,156px);--gap3:32px;--th:17.5px}
+ .intro{align-self:center;padding:0 0 3vh}
+ .intro h1{font-size:min(6.1vw,150px)}
+ .fan{--h:min(calc(100svh - 140px),44vw,1100px);--w:calc(var(--h) * .235);--gap3:calc(var(--h) * .055);--th:21px;--pers:calc(var(--h) * 2.1);align-self:center;height:calc(var(--h) * .86);top:calc(var(--h) * .1)}
+ .lab{font-size:calc(var(--w) * .24)}
 }
 
 /* spjöldin, opnuð í heila síðu */
