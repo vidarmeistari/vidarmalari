@@ -159,11 +159,12 @@ dialog button:focus-visible{outline-color:var(--cy)}
  .proj>div>.gal,.proj>div>.morebtn{grid-column:2}
  .proj .cap{position:sticky;top:80px;align-self:start}
  .gal{grid-template-columns:repeat(4,minmax(0,1fr))}
- .um{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);align-items:start}
+ .um{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:start}
+ .um .meg{grid-column:1/-1;justify-self:center;width:max(350px,calc((100% - 2 * var(--gap)) / 3));margin-top:clamp(12px,2vw,32px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fan,.card,.face,.bar{transition:none}}
 @media(min-width:561px) and (max-width:900px){.fan{--h:max(260px,min(62vw,calc(100svh - 420px)));--w:clamp(80px,15vw,112px)}}
-@media(min-width:561px) and (max-width:820px){.me{max-width:340px}.meg{max-width:420px}}
+@media(min-width:561px) and (max-width:820px){.me{max-width:340px}.um .meg{max-width:420px;justify-self:center}}
 #samband,#samband .body{min-height:100svh}#samband .body{display:flex;flex-direction:column;padding-bottom:28px}#samband .info{margin-bottom:56px}#samband .foot{margin-top:auto}
 #samband h2{color:var(--ma)}#samband .row,#samband .foot{border-top:6px solid var(--ma)}#samband a.row:hover strong{text-decoration-color:var(--ma)}
 /* málningarleikur á Um mig myndinni */
@@ -286,7 +287,7 @@ dialog button:focus-visible{outline-color:var(--cy)}
 .meg-door canvas{transform:translateZ(.5px)}
 .meg-kantur{position:absolute;top:0;bottom:0;right:0;width:4.5%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.12) 40%,rgba(0,0,0,.3)),repeating-linear-gradient(0deg,rgba(90,60,30,.18) 0 3px,transparent 3px 9px),color-mix(in srgb,var(--kc,#cfa877) 75%,#6b4a2a);border-radius:0 2px 2px 0}
 .meg-door .meg-knob,.meg-door .meg-gat{translate:0 0 2px}
-.meg{margin:0;max-width:none;width:100%}.meg-pic{width:75%}.meg-lb li.mitt{background:#fff}.meg-pro div,.meg-toast{box-shadow:none}.meg-bar{border-radius:0}.meg-bar i{background:#0a0a0a}
+.meg{margin:0;max-width:none;width:100%}.meg-pic{width:67.5%;margin-inline:auto}.meg-tools{justify-content:center}.meg-msg{max-width:none;text-align:center}.meg-lb summary{display:flex;justify-content:center}.meg-pro{padding:10px}.meg-pro div{padding:18px 14px}.meg-lb li.mitt{background:#fff}.meg-pro div,.meg-toast{box-shadow:none}.meg-bar{border-radius:0}.meg-bar i{background:#0a0a0a}
 </style>
 </head>
 <body>
