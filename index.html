@@ -920,5 +920,62 @@ requestAnimationFrame(loop);
 }
 })();
 </script>
+<!-- NÝÁRSKVEÐJA: birtist einu sinni í hverri heimsókn og hættir sjálfkrafa eftir 6. janúar 2027. Má eyða öllum þessum hluta. -->
+<style>
+#nyar{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0a0a;color:#fff;overflow:hidden;outline:none}
+#nyar[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#nyar::backdrop{background:#0a0a0a}
+#nyar .sky{min-height:0;position:relative}
+#nyar svg{position:absolute;left:50%;top:50%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible}
+#nyar svg{width:min(112vw,66svh)}
+#nyar .ord{position:relative;padding:0 max(5vw,16px) max(28px,env(safe-area-inset-bottom))}
+#nyar h2{font-size:min(21.5vw,15svh);line-height:.9;letter-spacing:-.05em;margin:0 0 .22em -.04em;color:#fff}
+#nyar p{margin:0 0 24px;max-width:none;font-size:clamp(20px,5.8vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
+#nyar button{min-height:52px;padding:0 24px;border:0;background:#fff;color:#0a0a0a;font:700 18px/1 "Inter Tight",Helvetica,Arial,sans-serif;cursor:pointer}
+#nyar button:hover{background:#fff200}
+#nyar button:focus-visible{outline:3px solid #00aeef;outline-offset:3px}
+@media(min-width:821px) and (min-aspect-ratio:1/1){
+ #nyar[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);align-items:center}
+ #nyar .ord{order:-1;padding:0 0 0 5vw;z-index:1}
+ #nyar .sky{height:100%}
+ #nyar svg{width:min(56vw,104svh)}
+ #nyar h2{font-size:min(10.6vw,24svh)}
+ #nyar p{font-size:clamp(20px,2.1vw,36px);margin-bottom:32px}
+}
+/* hreyfing: litakortið skýst upp og opnast í heilan hring eins og flugeldur */
+@media(prefers-reduced-motion:no-preference){
+ #nyar .ris{animation:nyris .7s cubic-bezier(.15,.7,.3,1) both}
+ #nyar .sp{animation:nyopn 1s cubic-bezier(.2,1.15,.4,1) .6s both}
+ #nyar .n1{animation:nyneisti .6s cubic-bezier(.2,.9,.3,1) 1.15s both}
+ #nyar .n2{animation:nyneisti .7s cubic-bezier(.2,.9,.3,1) 1.25s both}
+ #nyar .a1,#nyar .a2,#nyar .a3,#nyar .a4{animation:nyord .6s cubic-bezier(.2,.8,.2,1) 1s both}
+ #nyar .a2{animation-delay:1.1s}#nyar .a3{animation-delay:1.3s}#nyar .a4{animation-delay:1.5s}
+}
+#nyar h2 span{display:block}
+@keyframes nyris{from{transform:translateY(900px)}}
+@keyframes nyopn{from{transform:rotate(0deg)}}
+@keyframes nyneisti{from{transform:translateY(190px);opacity:0}30%{opacity:1}}
+@keyframes nyord{from{transform:translateY(.35em);opacity:0}}
+</style>
+<dialog id="nyar" aria-labelledby="nyar-h" tabindex="-1" autofocus>
+  <div class="sky" aria-hidden="true"><svg viewBox="-500 -500 1000 1000"><g class="ris"></g></svg></div>
+  <div class="ord"><h2 id="nyar-h"><span class="a1">Gleðilegt</span><span class="a2">nýtt ár</span></h2>
+  <p class="a3">og takk fyrir viðskiptin á&nbsp;liðnu&nbsp;ári</p><button class="a4" type="button">Áfram á síðuna</button></div>
+</dialog>
+<script>
+(()=>{
+const d=document.getElementById('nyar'),c=['#00aeef','#ec008c','#fff200','#ffffff'];let h='';
+for(let i=0;i<12;i++){const L=i%2?300:365,f=c[i%4];
+ h+=`<g class="sp" style="transform:rotate(${i*30}deg)"><path fill="${f}" d="M-39 0V${-L+8}q0-8 8-8H31q8 0 8 8V0A39 39 0 0 1-39 0Z"/><rect class="n1" x="-39" y="${-L-56}" width="78" height="40" fill="${f}"/><rect class="n2" x="-39" y="${-L-88}" width="78" height="16" fill="${f}"/></g>`}
+d.querySelector('.ris').innerHTML=h+'<circle r="17" fill="#0a0a0a"/>';
+if(window.NYAR_STORY)return;
+let seen;try{seen=sessionStorage.getItem('nyar27')}catch(e){}
+if(seen||!d.showModal||Date.now()>=Date.UTC(2027,0,7))return;
+const r=document.documentElement;d.showModal();d.focus();r.style.overflow='hidden';
+d.addEventListener('close',()=>{r.style.overflow='';try{sessionStorage.setItem('nyar27','1')}catch(e){}});
+d.addEventListener('click',()=>d.close());
+})();
+</script>
+<!-- /NÝÁRSKVEÐJA -->
 </body>
 </html>
